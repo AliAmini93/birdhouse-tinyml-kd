@@ -1,0 +1,1009 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-16",
+  "status": "COMPLETE",
+  "deployment_authorized": false,
+  "initial_git": {
+    "branch": "research/birdhouse-v1-first-flash-prep-20261113",
+    "head": "85d688b478fdb69525b186732391662280c40688",
+    "worktree_clean": true
+  },
+  "research_questions": [
+    {
+      "question": "Q1 factory model-only graph execution",
+      "status": "UNKNOWN",
+      "inspected_reference_status": "UNSUPPORTED",
+      "evidence_ids": [
+        "E04",
+        "E05",
+        "E06",
+        "E11",
+        "E12",
+        "E13",
+        "E19",
+        "E21",
+        "E22"
+      ],
+      "constraints": [
+        "required operators absent in inspected example resolvers",
+        "image feature semantics differ",
+        "rank-2 scalar output incompatible with detection/spatial/coordinate consumers",
+        "slot size does not establish compatibility"
+      ],
+      "unknowns": [
+        "installed factory application identity",
+        "exact factory source/binary correspondence",
+        "compiled kernel version/type support",
+        "actual tensor allocation/invoke success"
+      ]
+    },
+    {
+      "question": "Q2 complete factory model-only Birdhouse pipeline",
+      "status": "NOT_PROVEN",
+      "inspected_vision_examples_answer": "NO",
+      "evidence_ids": [
+        "E07",
+        "E08",
+        "E09",
+        "E12",
+        "E14",
+        "E15",
+        "E23",
+        "E24",
+        "E25",
+        "E26"
+      ],
+      "minimum_required_changes": [
+        "Birdhouse microphone/capture ownership and P1 quarantine",
+        "exact 40x249 log-mel frontend and quantization",
+        "needed resolver/kernels and tensor contract",
+        "scalar result/AT diagnostics",
+        "external loader only if choosing split architecture"
+      ],
+      "unknowns": [
+        "exposure/compilation of corresponding audio pipeline in installed factory",
+        "physical audio continuity and DMA/PDM behavior"
+      ]
+    },
+    {
+      "question": "Q3 application plus separate model architecture",
+      "status": "CONDITIONAL_FUTURE_FEASIBLE",
+      "recommendation": "DEFER_FOR_ONE_BOARD_FIRST_EXPERIMENT",
+      "evidence_ids": [
+        "E10",
+        "E16",
+        "E23",
+        "E24"
+      ],
+      "first_application_install_required": true,
+      "later_model_update_benefit": "No intended application/loader payload in official model-domain package",
+      "required_new_work": [
+        "bounded slot/length provider",
+        "byte-order/header/XIP/alignment validation",
+        "FlatBuffer bounds and integrity validation",
+        "stable frontend/operator/tensor schema contract",
+        "model lifetime and allocation requalification",
+        "exclusive update/inference access",
+        "corruption/fallback handling"
+      ],
+      "unknowns": [
+        "installed updater confinement",
+        "XIP/MLI physical access and alignment qualification",
+        "power-failure semantics"
+      ]
+    },
+    {
+      "question": "Q4 model-only write/erase and preservation",
+      "status": "VERIFIED_LOGICAL_DOMAIN_VENDOR_SUPPORTED_GENERAL_INSTALLED_UNKNOWN",
+      "evidence_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E10",
+        "E16",
+        "E17",
+        "E18",
+        "E27"
+      ],
+      "official_preservation_statement": "Owner-relayed Seeed support: genuine compatible model-only UF2 preserves Himax bootloader",
+      "exact_installed_receiver_source_available": false,
+      "installed_bridge": "2d5b48b",
+      "unknowns": [
+        "UF2-to-chip/offset translation",
+        "erase sector/page size and boundaries",
+        "whole-slot/chip erase policy",
+        "staging operations",
+        "durable completion/verification",
+        "other-region preservation under interruption",
+        "atomic commit/recovery behavior"
+      ]
+    }
+  ],
+  "host_checks": {
+    "status": "PASS",
+    "checks_passed": 42,
+    "checks": [
+      "original model identity",
+      "actual flatbuffer equals every saved model-manifest field",
+      "C array equals original flatbuffer",
+      "audio feature contract",
+      "yolo has demonstrated missing required operator",
+      "yolo uses image preprocessing",
+      "fomo has demonstrated missing required operator",
+      "fomo uses image preprocessing",
+      "meter has demonstrated missing required operator",
+      "meter uses image preprocessing",
+      "YOLO rank-2 output cannot satisfy rank-3 access",
+      "FOMO rank-2 output cannot satisfy rank-4 access",
+      "positive registration-control",
+      "negative registration-control CONV_2D",
+      "negative registration-control DEPTHWISE_CONV_2D",
+      "negative registration-control FULLY_CONNECTED",
+      "negative registration-control MEAN",
+      "negative registration-control LOGISTIC",
+      "pinned_edgeimpulse_sdk address tag 0",
+      "pinned_edgeimpulse_sdk address tag 1",
+      "pinned_edgeimpulse_sdk address tag 2",
+      "pinned_edgeimpulse_sdk address tag 3",
+      "pinned_edgeimpulse_sdk address tag 4",
+      "pinned_edgeimpulse_sdk toy GROVEAI word order",
+      "sscma_example address tag 0",
+      "sscma_example address tag 1",
+      "sscma_example address tag 2",
+      "sscma_example address tag 3",
+      "sscma_example address tag 4",
+      "sscma_example toy GROVEAI word order",
+      "yolov5_swift address tag 0",
+      "yolov5_swift address tag 1",
+      "yolov5_swift address tag 2",
+      "yolov5_swift address tag 3",
+      "yolov5_swift address tag 4",
+      "yolov5_swift toy GROVEAI word order",
+      "model meets documented less-than-1MiB transport size only",
+      "actual model has no discarded partial word",
+      "existing diagnostic identity",
+      "existing full firmware stays in firmware address domain",
+      "original model preserved",
+      "original UF2 preserved"
+    ],
+    "model": {
+      "sha256": "9e04d17723b87f9acbba3030c23e1e50b551493125e9bf7dc0aeb27f0b12db55",
+      "bytes": 59760,
+      "schema": 3,
+      "input": {
+        "index": 0,
+        "name": "logmel",
+        "type": "INT8",
+        "shape": [
+          1,
+          40,
+          249,
+          1
+        ],
+        "is_constant": false,
+        "quant_channels": 1,
+        "quantized_dimension": 0,
+        "scale": 0.0200184378772974,
+        "zero_point": -67
+      },
+      "output": {
+        "index": 42,
+        "name": "Identity",
+        "type": "INT8",
+        "shape": [
+          1,
+          1
+        ],
+        "is_constant": false,
+        "quant_channels": 1,
+        "quantized_dimension": 0,
+        "scale": 0.00390625,
+        "zero_point": -128
+      },
+      "required_operators": [
+        [
+          "CONV_2D",
+          3
+        ],
+        [
+          "DEPTHWISE_CONV_2D",
+          3
+        ],
+        [
+          "FULLY_CONNECTED",
+          4
+        ],
+        [
+          "LOGISTIC",
+          2
+        ],
+        [
+          "MEAN",
+          2
+        ]
+      ],
+      "node_count": 15
+    },
+    "reference_profiles": {
+      "yolo": {
+        "missing_registrations": [
+          "FULLY_CONNECTED",
+          "MEAN"
+        ],
+        "camera_preprocessing": true,
+        "minimum_output_rank_accessed": 3,
+        "output_rank_incompatible": true,
+        "exact_kernel_versions_types_and_allocation": "NOT_ESTABLISHED"
+      },
+      "fomo": {
+        "missing_registrations": [
+          "FULLY_CONNECTED",
+          "LOGISTIC",
+          "MEAN"
+        ],
+        "camera_preprocessing": true,
+        "minimum_output_rank_accessed": 4,
+        "output_rank_incompatible": true,
+        "exact_kernel_versions_types_and_allocation": "NOT_ESTABLISHED"
+      },
+      "meter": {
+        "missing_registrations": [
+          "LOGISTIC"
+        ],
+        "camera_preprocessing": true,
+        "minimum_output_rank_accessed": null,
+        "output_rank_incompatible": false,
+        "exact_kernel_versions_types_and_allocation": "NOT_ESTABLISHED"
+      }
+    },
+    "converter_mapping": {
+      "pinned_edgeimpulse_sdk": {
+        "0": {
+          "appstartaddr": 268435456,
+          "endian": 0
+        },
+        "1": {
+          "appstartaddr": 805306368,
+          "endian": 4
+        },
+        "2": {
+          "appstartaddr": 806354944,
+          "endian": 4
+        },
+        "3": {
+          "appstartaddr": 807403520,
+          "endian": 4
+        },
+        "4": {
+          "appstartaddr": 808452096,
+          "endian": 4
+        }
+      },
+      "sscma_example": {
+        "0": {
+          "appstartaddr": 268435456,
+          "endian": 0
+        },
+        "1": {
+          "appstartaddr": 805306368,
+          "endian": 4
+        },
+        "2": {
+          "appstartaddr": 806354944,
+          "endian": 4
+        },
+        "3": {
+          "appstartaddr": 807403520,
+          "endian": 4
+        },
+        "4": {
+          "appstartaddr": 808452096,
+          "endian": 4
+        }
+      },
+      "yolov5_swift": {
+        "0": {
+          "appstartaddr": 268435456,
+          "endian": 0
+        },
+        "1": {
+          "appstartaddr": 805306368,
+          "endian": 4
+        },
+        "2": {
+          "appstartaddr": 806354944,
+          "endian": 4
+        },
+        "3": {
+          "appstartaddr": 807403520,
+          "endian": 4
+        },
+        "4": {
+          "appstartaddr": 808452096,
+          "endian": 4
+        }
+      }
+    },
+    "hypothetical_model_container_arithmetic_only": {
+      "blocks": 234,
+      "bytes_if_generated": 119808
+    },
+    "installed_factory_compatibility": "UNKNOWN",
+    "inspected_reference_compatibility": "UNSUPPORTED",
+    "factory_arena_allocation_or_invoke_executed": false,
+    "converter_module_imported": false,
+    "converter_main_executed": false,
+    "uf2_created": false,
+    "hardware_access": false
+  },
+  "artifact_identities_before_after": [
+    {
+      "path": "student/final_models/5s_kd_hw08_kw02/student_final_int8.tflite",
+      "bytes": 59760,
+      "sha256": "9e04d17723b87f9acbba3030c23e1e50b551493125e9bf7dc0aeb27f0b12db55"
+    },
+    {
+      "path": ".local-tools/port-himax/pdm-quiescence-diagnostic-20261113-OFFLINE_ONLY/package-native-terminal-01/out/birdhouse_candidate_OFFLINE_ONLY_do_not_deploy.uf2",
+      "bytes": 1260032,
+      "sha256": "0eb316e68ba5b88c407d9f2f907891bab722820077e40de8d93f167d746f9cf8"
+    },
+    {
+      "path": ".local-tools/port-himax/pdm-quiescence-diagnostic-20261113-OFFLINE_ONLY/arc/obj_socket_24/gnu_arcem9d_wei_r16/WEI_FW_gnu_arcem9d_wei_r16.elf",
+      "bytes": 1667964,
+      "sha256": "3e350b171ed79ae9cdc96d635475b9f6de921288adbc29aab34905d96db41eee"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "repository": "Seeed-Studio/yolov5-swift",
+      "revision": "b246faed8ceaefd67105420214fb93154de66c9d",
+      "path": "uf2conv.py",
+      "lines": "119-160, 247-273, 397-508",
+      "proves": "Family, tag 0/full firmware and tags 1..4/model address mapping; four-byte payload reversal for GROVEAI; separate VISIONAI header branch; transport block layout.",
+      "does_not_prove": "No installed receiver address translation, erase or durability contract; full converter has device/installer paths and was not imported/run.",
+      "url": "https://github.com/Seeed-Studio/yolov5-swift/blob/b246faed8ceaefd67105420214fb93154de66c9d/uf2conv.py",
+      "bytes": 16077,
+      "sha256": "1830cfdf0b7036c813f06acdb382ccc82276c358d8fe507d33c648aa98116be6"
+    },
+    {
+      "id": "E02",
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "tools/ufconv/uf2conv.py",
+      "lines": "119-160, 247-273, 397-508",
+      "proves": "Second official source agrees on model-domain mapping and byte transform.",
+      "does_not_prove": "No proof of installed BL702 implementation.",
+      "url": "https://github.com/Seeed-Studio/sscma-example-vision-ai/blob/0ccba696871a972c17be377d360959286ebd1d49/tools/ufconv/uf2conv.py",
+      "bytes": 16112,
+      "sha256": "805678276fa3d8f681c0fb6e2ff25272f333b168498b227386963f7d0e3811eb"
+    },
+    {
+      "id": "E03",
+      "repository": "edgeimpulse/firmware-seeed-grove-vision-ai",
+      "revision": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+      "path": "Synopsys_PA8535_EM9D_DFSS_SDK_3.3/tools/ufconv/uf2conv.py",
+      "lines": "119-160, 247-273, 397-508",
+      "proves": "Exact cached SDK converter agrees on tags 0..4.",
+      "does_not_prove": "Not a model runtime or erase-range verifier.",
+      "url": "https://github.com/edgeimpulse/firmware-seeed-grove-vision-ai/blob/9dc2370d4dc269dc4bcafcf0354b8f745d08801f/Synopsys_PA8535_EM9D_DFSS_SDK_3.3/tools/ufconv/uf2conv.py",
+      "bytes": 16076,
+      "sha256": "c32b7e355b9ded05948d9d0d0072ffffd3f2e3f5b097c3e7164668f3ee51dbc3"
+    },
+    {
+      "id": "E04",
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "examples/yolo/tflitemicro_algo.cc",
+      "lines": "51-56, 73-131, 134-179",
+      "proves": "600KiB arena, fixed 0x30200000 load, optional header skip, missing MEAN/FC registrations, image preprocessing, rank-3 detection output access.",
+      "does_not_prove": "Not identified as installed factory app; no kernel-version/type/allocation success for Birdhouse.",
+      "url": "https://github.com/Seeed-Studio/sscma-example-vision-ai/blob/0ccba696871a972c17be377d360959286ebd1d49/examples/yolo/tflitemicro_algo.cc",
+      "bytes": 8592,
+      "sha256": "5e47b9865c4dfe5c799c5d8c10107bb8440df7b39783e3d6949352b72baa724f"
+    },
+    {
+      "id": "E05",
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "examples/fomo/tflitemicro_algo.cc",
+      "lines": "41-46, 63-113, 120-167",
+      "proves": "450KiB arena, slot-base load and optional header; missing MEAN/FC/LOGISTIC; image input and rank-4 spatial output.",
+      "does_not_prove": "Not a generic audio frontend or matching installed binary.",
+      "url": "https://github.com/Seeed-Studio/sscma-example-vision-ai/blob/0ccba696871a972c17be377d360959286ebd1d49/examples/fomo/tflitemicro_algo.cc",
+      "bytes": 8789,
+      "sha256": "35a7d5f62c5f00cfa93071af5b2eb0074f670e0014fccd6282a77ab4b8892de9"
+    },
+    {
+      "id": "E06",
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "examples/meter/tflitemicro_algo.cc",
+      "lines": "41-46, 61-113, 115-157",
+      "proves": "600KiB arena, 0x30000000 direct model load; missing LOGISTIC, image input and coordinate-pair output.",
+      "does_not_prove": "Not bird probability output, exact version support or factory identity.",
+      "url": "https://github.com/Seeed-Studio/sscma-example-vision-ai/blob/0ccba696871a972c17be377d360959286ebd1d49/examples/meter/tflitemicro_algo.cc",
+      "bytes": 6856,
+      "sha256": "de838e68664dc0c4a4a4128cbe8acf44d2e3a83f3d3535fc0e4b387da42c27ca"
+    },
+    {
+      "id": "E07",
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "examples/yolo/main.c",
+      "lines": "30-114",
+      "proves": "Camera hardware initialization, external XIP, model init, camera frame inference loop.",
+      "does_not_prove": "No five-second audio path in this example; source does not identify installed build.",
+      "url": "https://github.com/Seeed-Studio/sscma-example-vision-ai/blob/0ccba696871a972c17be377d360959286ebd1d49/examples/yolo/main.c",
+      "bytes": 2605,
+      "sha256": "07df1513a7171f5bea927e199d7582e107968549d17a157b580fdc393143262a"
+    },
+    {
+      "id": "E08",
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/component.mk",
+      "lines": "1-13",
+      "proves": "Selected component paths include camera/IMU, not mic directory.",
+      "does_not_prove": "A link map for the installed factory app.",
+      "url": "https://github.com/Seeed-Studio/sscma-example-vision-ai/blob/0ccba696871a972c17be377d360959286ebd1d49/components/component.mk",
+      "bytes": 480,
+      "sha256": "b9bffc7f935ae85a6790ae09c1459e739930be3917fb46032677a9216a860c0f"
+    },
+    {
+      "id": "E09",
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/drivers/sensor/mic/msm261d.c",
+      "lines": "14-55",
+      "proves": "PDM sample demonstration at 16kHz with callback hex printing; SDK source capability.",
+      "does_not_prove": "Production capture continuity, Birdhouse DSP, safe callback behavior or compiled/exposed factory functionality.",
+      "url": "https://github.com/Seeed-Studio/sscma-example-vision-ai/blob/0ccba696871a972c17be377d360959286ebd1d49/components/drivers/sensor/mic/msm261d.c",
+      "bytes": 1348,
+      "sha256": "5984a60a5442bd024627274b4e68df1303736aa928348c6c6a25f5478cbba10d"
+    },
+    {
+      "id": "E10",
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/drivers/flash/external_flash.c",
+      "lines": "46-68",
+      "proves": "SPI master 1 quad XIP enable/read interface.",
+      "does_not_prove": "Installed BL702 program/erase path or active physical routing.",
+      "url": "https://github.com/Seeed-Studio/sscma-example-vision-ai/blob/0ccba696871a972c17be377d360959286ebd1d49/components/drivers/flash/external_flash.c",
+      "bytes": 1962,
+      "sha256": "01c871e0bef8b7a03cd9b02bc878f3d7602f72b8595e6502bcd2c9d77809a286"
+    },
+    {
+      "id": "E11",
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "tensorflow/lite/micro/micro_mutable_op_resolver.h",
+      "lines": "45-80, 252-256, 339-359",
+      "proves": "FindOp matches builtin code; registration presence does not itself negotiate all operator versions/types.",
+      "does_not_prove": "All needed kernel semantics or allocator success.",
+      "url": "https://github.com/Seeed-Studio/sscma-example-vision-ai/blob/0ccba696871a972c17be377d360959286ebd1d49/tensorflow/lite/micro/micro_mutable_op_resolver.h",
+      "bytes": 19327,
+      "sha256": "b6ff56423f3a895d29394b55d1d1a2ad4c92cde05d460d213659457801f1584e"
+    },
+    {
+      "id": "E12",
+      "repository": "edgeimpulse/firmware-seeed-grove-vision-ai",
+      "revision": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+      "path": "Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/ei-model/model-parameters/model_metadata.h",
+      "lines": "64-100",
+      "proves": "Default generated model is CAMERA, 9216 raw samples, frequency 0.",
+      "does_not_prove": "Installed factory capability or dynamic DSP reconfiguration.",
+      "url": "https://github.com/edgeimpulse/firmware-seeed-grove-vision-ai/blob/9dc2370d4dc269dc4bcafcf0354b8f745d08801f/Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/ei-model/model-parameters/model_metadata.h",
+      "bytes": 13311,
+      "sha256": "48f9c1083059c4bbb47cfafa92c8b36cc160fa28873df0e5dc33598eeabe0af9"
+    },
+    {
+      "id": "E13",
+      "repository": "edgeimpulse/firmware-seeed-grove-vision-ai",
+      "revision": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+      "path": "Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/src/ei_i2c_handlers.cpp",
+      "lines": "329-344",
+      "proves": "EI model selection forced to index1; fixed valid-model bit.",
+      "does_not_prove": "Stock factory four-slot activation implementation.",
+      "url": "https://github.com/edgeimpulse/firmware-seeed-grove-vision-ai/blob/9dc2370d4dc269dc4bcafcf0354b8f745d08801f/Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/src/ei_i2c_handlers.cpp",
+      "bytes": 20664,
+      "sha256": "1363e195c7ec6a2e1c624887fa4aed32eb413dbf1d2ecf2ae9b50183eb871c99"
+    },
+    {
+      "id": "E14",
+      "repository": "edgeimpulse/firmware-seeed-grove-vision-ai",
+      "revision": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+      "path": "Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/inference/ei_run_audio_impulse.cpp",
+      "lines": "36-42, 93-102, 161-184, 221",
+      "proves": "Audio inference path is conditional on compiled MICROPHONE model metadata.",
+      "does_not_prove": "Audio path active in default camera build or installed factory.",
+      "url": "https://github.com/edgeimpulse/firmware-seeed-grove-vision-ai/blob/9dc2370d4dc269dc4bcafcf0354b8f745d08801f/Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/inference/ei_run_audio_impulse.cpp",
+      "bytes": 8097,
+      "sha256": "291bb685bd6baec7d69f38ff26ee1f11155da75cff0df438ba492351e4bd58d8"
+    },
+    {
+      "id": "E15",
+      "repository": "edgeimpulse/firmware-seeed-grove-vision-ai",
+      "revision": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+      "path": "Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/sensors/ei_microphone.cpp",
+      "lines": "45-58, 211-216, 288-305, 424-460",
+      "proves": "Existing 16kHz audio APIs, ring buffering and inference allocation source.",
+      "does_not_prove": "Gap-free physical waveform, P1 quiescence/P4 closure or exposed factory frontend.",
+      "url": "https://github.com/edgeimpulse/firmware-seeed-grove-vision-ai/blob/9dc2370d4dc269dc4bcafcf0354b8f745d08801f/Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/sensors/ei_microphone.cpp",
+      "bytes": 16827,
+      "sha256": "b28cebba37bca5289951e62ded6b35952905e816b0505eb71d299c57a1b4114d"
+    },
+    {
+      "id": "E16",
+      "repository": "edgeimpulse/firmware-seeed-grove-vision-ai",
+      "revision": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+      "path": "Synopsys_PA8535_EM9D_DFSS_SDK_3.3/board/socket/configs/24/target_mem_config.h",
+      "lines": "154-168",
+      "proves": "XIP_SSI1_ADDR is 0x30000000 in memory configuration.",
+      "does_not_prove": "Physical NOR programming address or erase geometry.",
+      "url": "https://github.com/edgeimpulse/firmware-seeed-grove-vision-ai/blob/9dc2370d4dc269dc4bcafcf0354b8f745d08801f/Synopsys_PA8535_EM9D_DFSS_SDK_3.3/board/socket/configs/24/target_mem_config.h",
+      "bytes": 5035,
+      "sha256": "70103be50cb2d70b090797733559555524b0f9116e8552d02ed55779327b7d9f"
+    },
+    {
+      "id": "E17",
+      "repository": "edgeimpulse/firmware-seeed-grove-vision-ai",
+      "revision": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+      "path": "Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/drivers/flash/internal_flash.c",
+      "lines": "23-44, 46-80",
+      "proves": "Separate device-0 internal-flash read/write helper.",
+      "does_not_prove": "This helper is not established as BL702 model-only update handler.",
+      "url": "https://github.com/edgeimpulse/firmware-seeed-grove-vision-ai/blob/9dc2370d4dc269dc4bcafcf0354b8f745d08801f/Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/drivers/flash/internal_flash.c",
+      "bytes": 2799,
+      "sha256": "d0d51528b6dd683d8f6f7fbf8cddf0f63de214b930bdfb9d1cb8dde80a079bce"
+    },
+    {
+      "id": "E18",
+      "repository": "edgeimpulse/firmware-seeed-grove-vision-ai",
+      "revision": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+      "path": "Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/drivers/flash/internal_flash.h",
+      "lines": "27",
+      "proves": "4096-byte helper sector constant.",
+      "does_not_prove": "Actual model-update sector/page size or confinement.",
+      "url": "https://github.com/edgeimpulse/firmware-seeed-grove-vision-ai/blob/9dc2370d4dc269dc4bcafcf0354b8f745d08801f/Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/drivers/flash/internal_flash.h",
+      "bytes": 1111,
+      "sha256": "31b251678dadab606b1bfda680d3161aba2fe2dd1c971dadc2fef7354ace1699"
+    },
+    {
+      "id": "E19",
+      "repository": "edgeimpulse/firmware-seeed-grove-vision-ai",
+      "revision": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+      "path": "Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/ei-model/tflite-model/trained_model_ops_define.h",
+      "lines": "33-42",
+      "proves": "Default EI model gates disable INT8 fully-connected kernels.",
+      "does_not_prove": "That the unknown factory shares this exact compiled header.",
+      "url": "https://github.com/edgeimpulse/firmware-seeed-grove-vision-ai/blob/9dc2370d4dc269dc4bcafcf0354b8f745d08801f/Synopsys_PA8535_EM9D_DFSS_SDK_3.3/app/scenario_app/edge_impulse_visionai/ei-model/tflite-model/trained_model_ops_define.h",
+      "bytes": 5121,
+      "sha256": "423f5e2b3ac85b00b09b24d62e1e48e0800f2c3845046b016be094fc04d21528"
+    },
+    {
+      "id": "E20",
+      "repository": "edgeimpulse/firmware-seeed-grove-vision-ai",
+      "revision": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+      "path": "README.md",
+      "lines": "1-36, 73-84",
+      "proves": "EI deployment uses generated C++ model library and requires clean rebuild after swap; README recommends BL702 upgrade for its supported workflow.",
+      "does_not_prove": "Specific installed bridge fault or model-only runtime compatibility.",
+      "url": "https://github.com/edgeimpulse/firmware-seeed-grove-vision-ai/blob/9dc2370d4dc269dc4bcafcf0354b8f745d08801f/README.md",
+      "bytes": 5604,
+      "sha256": "1112daffa9494bf776ce6b24de4d786ca9105d39db5a5e7cba4974aba4ea70cd"
+    },
+    {
+      "id": "E21",
+      "repository": "Seeed-Studio/Seeed_Arduino_GroveAI",
+      "revision": "49664aa8d5d63dfaaefe319b54455fb320791cbc",
+      "path": "Seeed_Arduino_GroveAI.h",
+      "lines": "67-71, 141-150, 261-284",
+      "proves": "External-model index enums and model/valid-model protocol definitions.",
+      "does_not_prove": "Device-side slot validation/activation implementation.",
+      "url": "https://github.com/Seeed-Studio/Seeed_Arduino_GroveAI/blob/49664aa8d5d63dfaaefe319b54455fb320791cbc/Seeed_Arduino_GroveAI.h",
+      "bytes": 7655,
+      "sha256": "1a50205a0410118a3bd86a7968858eed81e0c4d4d7ac22b4eee6d84718e6bbff"
+    },
+    {
+      "id": "E22",
+      "repository": "Seeed-Studio/Seeed_Arduino_GroveAI",
+      "revision": "49664aa8d5d63dfaaefe319b54455fb320791cbc",
+      "path": "Seeed_Arduino_GroveAI.cpp",
+      "lines": "66-110, 177-192, 245-254",
+      "proves": "Host sets model index and reads it back.",
+      "does_not_prove": "Successful hardware activation or compatibility with Birdhouse.",
+      "url": "https://github.com/Seeed-Studio/Seeed_Arduino_GroveAI/blob/49664aa8d5d63dfaaefe319b54455fb320791cbc/Seeed_Arduino_GroveAI.cpp",
+      "bytes": 21576,
+      "sha256": "ee56259aed8396cceefda51c467c03cb642f289a64416924f801ce9da7fd59b6"
+    },
+    {
+      "id": "E23",
+      "repository": "AliAmini93/birdhouse-tinyml-kd",
+      "revision": "85d688b478fdb69525b186732391662280c40688",
+      "path": "firmware/himax_arc/birdhouse/bh_model.cc",
+      "lines": "17-34, 79-144",
+      "proves": "Five-op resolver, schema/tensor/quantization checks, ModelInit pointer/length API.",
+      "does_not_prove": "External untrusted flatbuffer bounds/integrity validation.",
+      "url": "https://github.com/AliAmini93/birdhouse-tinyml-kd/blob/85d688b478fdb69525b186732391662280c40688/firmware/himax_arc/birdhouse/bh_model.cc",
+      "bytes": 6243,
+      "sha256": "e8e07a99d2ed52cb86c0d8c9f636dc3f24999b0f45f08d7fc3efed2ce3e1fd09"
+    },
+    {
+      "id": "E24",
+      "repository": "AliAmini93/birdhouse-tinyml-kd",
+      "revision": "85d688b478fdb69525b186732391662280c40688",
+      "path": "firmware/himax_arc/birdhouse/bh_runtime.cc",
+      "lines": "19-36, 62-100, 207-215",
+      "proves": "80k PCM/features/arena ownership, preprocessing, decision output; embedded model selected by RuntimeEnsureModel.",
+      "does_not_prove": "Slot loader, safe in-place model update or physical capture qualification.",
+      "url": "https://github.com/AliAmini93/birdhouse-tinyml-kd/blob/85d688b478fdb69525b186732391662280c40688/firmware/himax_arc/birdhouse/bh_runtime.cc",
+      "bytes": 18122,
+      "sha256": "ccbad306476a32cdd8ba8da7caefc430b56e0ca9f8a27bd7f44ea8888ad32ebb"
+    },
+    {
+      "id": "E25",
+      "repository": "AliAmini93/birdhouse-tinyml-kd",
+      "revision": "85d688b478fdb69525b186732391662280c40688",
+      "path": "firmware/preprocess/audio_preprocess.cc",
+      "lines": "35-38, 121-159, 193-205",
+      "proves": "Exact FFT/filter/log/normalization/mel-major/quantization chain and PCM scaling.",
+      "does_not_prove": "Same implementation exists in factory.",
+      "url": "https://github.com/AliAmini93/birdhouse-tinyml-kd/blob/85d688b478fdb69525b186732391662280c40688/firmware/preprocess/audio_preprocess.cc",
+      "bytes": 6090,
+      "sha256": "b644a15438c3d3eb3854f92a96825b0ed76a05633ec5830bea655a2897991650"
+    },
+    {
+      "id": "E26",
+      "repository": "AliAmini93/birdhouse-tinyml-kd",
+      "revision": "85d688b478fdb69525b186732391662280c40688",
+      "path": "firmware/preprocess/preprocess_constants.h",
+      "lines": "9-38",
+      "proves": "16kHz/5s/40x249 frontend constants and quantization.",
+      "does_not_prove": "Physical rate/timing validation.",
+      "url": "https://github.com/AliAmini93/birdhouse-tinyml-kd/blob/85d688b478fdb69525b186732391662280c40688/firmware/preprocess/preprocess_constants.h",
+      "bytes": 1110,
+      "sha256": "6abf55a5bc5aea4edcd075902d8ea871c07e398a081e995f662da27d77e66bc3"
+    },
+    {
+      "id": "E27",
+      "repository": "AliAmini93/birdhouse-tinyml-kd",
+      "revision": "85d688b478fdb69525b186732391662280c40688",
+      "path": "tools/himax/package_offline.py",
+      "lines": "292-299",
+      "proves": "Exact existing firmware image loader/config parity layout at packed-image offsets.",
+      "does_not_prove": "Physical erase-skip or model-only updater semantics.",
+      "url": "https://github.com/AliAmini93/birdhouse-tinyml-kd/blob/85d688b478fdb69525b186732391662280c40688/tools/himax/package_offline.py",
+      "bytes": 21290,
+      "sha256": "d4c60ccf89f7a63873ff579c9d53a394f54cd1f52d439c70a56103c6d7d4611d"
+    }
+  ],
+  "selected_remote_source_files": [
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "README.md",
+      "bytes": 4921,
+      "sha256": "e710997817ee682990d356ea65fb4f56b5dd22dc518f0df648ec09ca422a0b37",
+      "git_blob": "960af12efb69d5b97ceb6f8d0db6d04116da52b4"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "examples/yolo/tflitemicro_algo.cc",
+      "bytes": 8592,
+      "sha256": "5e47b9865c4dfe5c799c5d8c10107bb8440df7b39783e3d6949352b72baa724f",
+      "git_blob": "139690690707bfb89bcc45b015d789cce562ca60"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "examples/yolo/main.c",
+      "bytes": 2605,
+      "sha256": "07df1513a7171f5bea927e199d7582e107968549d17a157b580fdc393143262a",
+      "git_blob": "7e101e803d9f7fcd719c21361a5ac0b915dc77e9"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/drivers/flash/external_flash.c",
+      "bytes": 1962,
+      "sha256": "01c871e0bef8b7a03cd9b02bc878f3d7602f72b8595e6502bcd2c9d77809a286",
+      "git_blob": "3196ce5b2b487e24b4c594f521cfe35324fa8453"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/drivers/flash/external_flash.h",
+      "bytes": 1021,
+      "sha256": "5f8314a1689ae657700b0e15ed364ae61c89b25ec6b91bbfba481fd187fb568e",
+      "git_blob": "148165b6b60f279d78516edea8c5c8efed46c63e"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/configs/grove_ai_config.h",
+      "bytes": 1289,
+      "sha256": "de73745ee253c13d5e8e5051b2c77ecc0747426ee5e28e5c6b7a19c2fd987039",
+      "git_blob": "abb4d16220800ef603b2446f6a8ef713bdfbcdf4"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/drivers/sensor/mic/msm261d.c",
+      "bytes": 1348,
+      "sha256": "5984a60a5442bd024627274b4e68df1303736aa928348c6c6a25f5478cbba10d",
+      "git_blob": "40dd22ffb0caefd852d5d841ac802b6b113f9aca"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/drivers/sensor/mic/mic_core.c",
+      "bytes": 422,
+      "sha256": "5d7284aa5e751bc28a914f3284a7a3998e2fb8d20eec9e3fd5150c52f0529fdc",
+      "git_blob": "dc314bae7d00a8d4d2cfb05b57411d2e1a87aa92"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "tools/ufconv/uf2conv.py",
+      "bytes": 16112,
+      "sha256": "805678276fa3d8f681c0fb6e2ff25272f333b168498b227386963f7d0e3811eb",
+      "git_blob": "f785bb3c2136640699cda629d9bacfe875244e37"
+    },
+    {
+      "repository": "Seeed-Studio/yolov5-swift",
+      "revision": "b246faed8ceaefd67105420214fb93154de66c9d",
+      "path": "uf2conv.py",
+      "bytes": 16077,
+      "sha256": "1830cfdf0b7036c813f06acdb382ccc82276c358d8fe507d33c648aa98116be6",
+      "git_blob": "f065f4645373c84220d244cc8a154b6ff7d89018"
+    },
+    {
+      "repository": "Seeed-Studio/yolov5-swift",
+      "revision": "b246faed8ceaefd67105420214fb93154de66c9d",
+      "path": "README.md",
+      "bytes": 3349,
+      "sha256": "c9572b0537e56f0b0e1dc11599f9148b99cfbcf79d3991765c2947fe0a6825e2",
+      "git_blob": "cbf975f6bad28f98944a5b2fa87d7a4d2ff57138"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "examples/fomo/tflitemicro_algo.cc",
+      "bytes": 8789,
+      "sha256": "35a7d5f62c5f00cfa93071af5b2eb0074f670e0014fccd6282a77ab4b8892de9",
+      "git_blob": "29cd2d18d770ffb54c0b1bb9200a7115ef0da5b4"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "examples/meter/tflitemicro_algo.cc",
+      "bytes": 6856,
+      "sha256": "de838e68664dc0c4a4a4128cbe8acf44d2e3a83f3d3535fc0e4b387da42c27ca",
+      "git_blob": "a6271893c83f7263484135d8b45cd7e81e2ae2f7"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "examples/abnormal/tflitemicro_algo.cc",
+      "bytes": 12222,
+      "sha256": "16c886482333092296ed1e3b098835e8fb92171891979dce919b4f1a3a1d87a6",
+      "git_blob": "8cbc4ca5fe8598451b1fcb0fce87dfdd2b52131b"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/drivers/sensor/sensor_core.c",
+      "bytes": 992,
+      "sha256": "8a70781fa737b3bf4e3c859c4f7fa857857c985d846454019b12e18d81957918",
+      "git_blob": "35163b93d403f7530a19a78ad432364429306530"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/component.mk",
+      "bytes": 480,
+      "sha256": "b9bffc7f935ae85a6790ae09c1459e739930be3917fb46032677a9216a860c0f",
+      "git_blob": "ba4cefd8295bb33c67f6e7c382fde5baf7509efa"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "examples/yolo/app.mk",
+      "bytes": 744,
+      "sha256": "37e93d92e7b823579a35f4443dad7c7eb93ad9c2502f75f756720efc05fcc7bd",
+      "git_blob": "4bacdbb28b9eac9af6da591e93dc1606c64f599c"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "tensorflow/lite/micro/micro_mutable_op_resolver.h",
+      "bytes": 19327,
+      "sha256": "b6ff56423f3a895d29394b55d1d1a2ad4c92cde05d460d213659457801f1584e",
+      "git_blob": "d34ed9122550509b69f58ceef486b68f9b1f8e93"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "tensorflow/lite/micro/micro_op_resolver.h",
+      "bytes": 3113,
+      "sha256": "fc6eb6ec83f19de0f4d8b8ca7b3fe22ac8400b6fac0a4b7b1f6cee3a7344394c",
+      "git_blob": "757b6b894e7dc56f4dc7ed344deb185ed0d070c6"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "tensorflow/lite/micro/micro_interpreter.cc",
+      "bytes": 22612,
+      "sha256": "a61c78cf47e48bbc43e0d9b45444daffcafd484f2d265fc2528c88124bad4d18",
+      "git_blob": "048a0570dd127593d6d4b58e12833f471d675953"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/configs/boards/grove_vision_ai_config.h",
+      "bytes": 1308,
+      "sha256": "87cffb24bd2402d408254804fd60580729d68cd28c227c6e5c73df0f38a330c2",
+      "git_blob": "7dbb09adb0b7d1718951840e6d6605ae560e3526"
+    },
+    {
+      "repository": "Seeed-Studio/sscma-example-vision-ai",
+      "revision": "0ccba696871a972c17be377d360959286ebd1d49",
+      "path": "components/drivers/flash/internal_flash.c",
+      "bytes": 2799,
+      "sha256": "d0d51528b6dd683d8f6f7fbf8cddf0f63de214b930bdfb9d1cb8dde80a079bce",
+      "git_blob": "78858b86a71792d1982d19b87ca660e63e74796a"
+    }
+  ],
+  "external_evidence": [
+    {
+      "kind": "official_documentation",
+      "url": "https://wiki.seeedstudio.com/Train-Deploy-AI-Model-Grove-Vision-AI/",
+      "accessed": "2026-11-16",
+      "proves": "4 compatible model slots, each <1MiB, one model selected",
+      "does_not_prove": "Arbitrary audio graph/pipeline or exact installed erase behavior"
+    },
+    {
+      "kind": "official_documentation",
+      "url": "https://wiki.seeedstudio.com/Grove-Vision-AI-Module/",
+      "accessed": "2026-11-16",
+      "proves": "V1 product/microphone and ended support; generic bridge update documentation",
+      "does_not_prove": "Exact installed factory/bridge implementation"
+    },
+    {
+      "kind": "OWNER_RELAYED_VENDOR_STATEMENT",
+      "source": "Seeed Technical Support confirmation supplied in mission",
+      "proves_as_attributed": "Compatible custom TFLite updates without main firmware replacement; genuine model-only UF2 preserves Himax bootloader; V1 discontinued",
+      "independently_inspected_original_correspondence": false,
+      "does_not_prove": "Independent exact-build interrupted-write/erase isolation proof"
+    }
+  ],
+  "memory_write_table": [
+    {
+      "domain": "firmware UF2",
+      "start": "0x10000000",
+      "classification": "VERIFIED_ENCODED",
+      "physical_range": "UNKNOWN_FROM_ADDRESS_ALONE"
+    },
+    {
+      "domain": "model slot 1",
+      "start": "0x30000000",
+      "end_exclusive": "0x30100000",
+      "classification": "VERIFIED_LOGICAL",
+      "physical_erase_range": "UNKNOWN"
+    },
+    {
+      "domain": "model slot 2",
+      "start": "0x30100000",
+      "end_exclusive": "0x30200000",
+      "classification": "VERIFIED_LOGICAL",
+      "physical_erase_range": "UNKNOWN"
+    },
+    {
+      "domain": "model slot 3",
+      "start": "0x30200000",
+      "end_exclusive": "0x30300000",
+      "classification": "VERIFIED_LOGICAL",
+      "physical_erase_range": "UNKNOWN"
+    },
+    {
+      "domain": "model slot 4",
+      "start": "0x30300000",
+      "end_exclusive": "0x30400000",
+      "classification": "VERIFIED_LOGICAL",
+      "physical_erase_range": "UNKNOWN"
+    },
+    {
+      "domain": "Himax model storage",
+      "interface": "SPI master 1 / XIP",
+      "classification": "VERIFIED_READ_INTERFACE_INFERRED_INTENDED_NOR_TARGET",
+      "physical_installed_chip_select_offset": "UNKNOWN"
+    },
+    {
+      "domain": "BL702 own firmware",
+      "classification": "MODEL_ONLY_NOT_INTENDED_TO_REPLACE",
+      "exact_staging_writes": "UNKNOWN"
+    },
+    {
+      "domain": "Himax loader/config image offsets",
+      "loaders": [
+        [
+          "0x0",
+          "0x10000"
+        ],
+        [
+          "0x10000",
+          "0x20000"
+        ]
+      ],
+      "config": [
+        "0x21000",
+        "0x22000"
+      ],
+      "classification": "VERIFIED_EXISTING_PACKED_IMAGE_LAYOUT",
+      "physical_preservation_on_installed_model_update": "UNKNOWN"
+    }
+  ],
+  "deployment_alternatives": {
+    "A_factory_model_only": {
+      "feasibility": "NOT_PROVEN_INSTALLED_UNSUPPORTED_INSPECTED_REFERENCES",
+      "recommendation": "DO_NOT_PACKAGE_OR_FLASH_AS_FACTORY_AUDIO_SOLUTION"
+    },
+    "B_app_then_models": {
+      "feasibility": "CONDITIONAL",
+      "recommendation": "DEFER_UNTIL_REPEATED_MODEL_UPDATES_REQUIRED",
+      "first_app_install_required": true
+    },
+    "C_existing_all_in_one": {
+      "feasibility": "OFFLINE_ARTIFACT_VALIDATED_PHYSICAL_UNKNOWN",
+      "recommendation": "PREFERRED_EXISTING_FIRST_CANDIDATE_FOR_OWNER_RISK_DECISION"
+    }
+  },
+  "recommendation": {
+    "single_next_action": "Owner approve/decline review of exact existing all-in-one diagnostic and manual Windows one-write risk record",
+    "architecture_B_now": false,
+    "model_only_factory_flash_now": false,
+    "BL702_update_justified_by_this_audit": false,
+    "EI_README_upgrade_guidance_acknowledged": true,
+    "unconditional_GO": false,
+    "unresolved_risks": [
+      "P1 full DMA quiescence",
+      "P4 unbounded boot/ISR poll",
+      "physical write/durable program/boot",
+      "bridge control-line behavior",
+      "no qualified independent Himax-loader recovery"
+    ]
+  },
+  "reproduction": {
+    "interpreter": "Existing owner BH_PYTHON only, -I -B",
+    "tool": "tools/himax/audit_model_only.py",
+    "dependencies": "Existing TensorFlow schema and numpy via existing model_manifest helper; no installation",
+    "sources": "Fetch only listed official source TEXT at exact revisions into an ignored cache, or reuse audited local caches. Do not run converter modules/main.",
+    "command": "\"$BH_PYTHON\" -I -B tools/himax/audit_model_only.py --sources-root <ignored-cache>/sources --sdk-root <existing-pinned-sdk> --existing-diagnostic-uf2 <existing-exact-uf2> --json-out <new-local-result.json>",
+    "outputs": "New aggregate JSON only; no UF2/model/firmware output"
+  },
+  "scope": {
+    "hardware_access": false,
+    "USB_COM_serial_access": false,
+    "AT_commands": false,
+    "flash_erase_reset_recovery": false,
+    "UF2_created": false,
+    "firmware_build": false,
+    "model_modified": false,
+    "vendor_SDK_modified": false,
+    "executable_firmware_downloaded": false,
+    "new_environment_or_install": false
+  },
+  "publication": {
+    "branch": "research/birdhouse-v1-first-flash-prep-20261113",
+    "reviewed_paths": [
+      "tools/himax/audit_model_only.py",
+      "docs/research/birdhouse_v1_model_only_feasibility_20261116/MODEL_ONLY_FEASIBILITY_AUDIT.md",
+      "docs/research/birdhouse_v1_model_only_feasibility_20261116/FINAL_DEPLOYMENT_RECOMMENDATION.md",
+      "docs/research/birdhouse_v1_model_only_feasibility_20261116/results/summary.json"
+    ],
+    "verification_contract": "Final session verifies containing local commit against git ls-remote, clean worktree and GitHub blob visibility; self commit SHA is not embedded recursively."
+  }
+}
