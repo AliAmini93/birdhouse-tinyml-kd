@@ -157,3 +157,13 @@ After the microphone hardware arrives:
 - [`docs/12_final_student_model_card.md`](docs/12_final_student_model_card.md): selected Student model card
 - [`docs/19_optimized_fft_preprocessing.md`](docs/19_optimized_fft_preprocessing.md): optimized preprocessing implementation
 - [`reports/overleaf_birdhouse_tinyml_kd/`](reports/overleaf_birdhouse_tinyml_kd/): Overleaf-ready technical report
+
+### Infrastructure: Forest Internet local server
+
+This is a separate track. It does not change the TinyML scope above.
+
+- [`docs/infrastructure/README.md`](docs/infrastructure/README.md): index of the infrastructure documents
+- [`docs/infrastructure/FOREST_SERVER_STATUS_AND_ROADMAP.md`](docs/infrastructure/FOREST_SERVER_STATUS_AND_ROADMAP.md): completed and pending server work
+- [`docs/infrastructure/MINI_PC_NUC_DC53427HYE.md`](docs/infrastructure/MINI_PC_NUC_DC53427HYE.md): Intel NUC hardware and OS inventory (verified 2026-12-03)
+- [`docs/infrastructure/chirpstack_native_20261203/INSTALLATION_REPORT.md`](docs/infrastructure/chirpstack_native_20261203/INSTALLATION_REPORT.md): native ChirpStack v4 installation and validation. Status: PARTIAL, because the default admin password is kept under an owner-approved exception.
+- [`docs/infrastructure/chirpstack_native_20261203/OPERATIONS_GUIDE.md`](docs/infrastructure/chirpstack_native_20261203/OPERATIONS_GUIDE.md): startup, dashboard access, service management, SSH reconnection, backup and recovery

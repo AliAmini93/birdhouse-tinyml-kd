@@ -335,3 +335,20 @@ e50c24e - Track optimized preprocessing validation script
 ```
 
 The working tree was clean and synchronized with `origin/main` after that commit.
+
+## 9. Related infrastructure track: Forest Internet local server (status 2026-12-03)
+
+This section records a separate infrastructure track. It does not change the scope boundary in Section 1, and it does not mark any device-side LoRaWAN work as complete.
+
+| Item | Status |
+|---|---|
+| Local server hardware (Intel NUC DC53427HYE) | Inventory verified on the running system |
+| Debian 13.8 base system | Installed by the owner and verified read-only |
+| Native ChirpStack v4 network server (with PostgreSQL, Redis and Mosquitto) | Installed and operational, loopback only. **PARTIAL:** 22 of 23 checks pass, and the default web admin password is kept under an owner-approved security exception. |
+| Planned reboot verification | Pending. One unplanned orderly reboot was observed, and all services came back up. |
+| Physical LoRaWAN gateway integration | Pending, not started |
+| Sensor and device registration | Pending |
+| Data acquisition | Pending |
+| Local AI deployment | Pending |
+
+Details are in [`docs/infrastructure/FOREST_SERVER_STATUS_AND_ROADMAP.md`](infrastructure/FOREST_SERVER_STATUS_AND_ROADMAP.md) and the [installation report](infrastructure/chirpstack_native_20261203/INSTALLATION_REPORT.md).
