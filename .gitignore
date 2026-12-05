@@ -95,6 +95,10 @@ firmware/**/build_*.log
 !firmware/himax_arc/boot_probe/
 !firmware/himax_arc/boot_probe/boot_probe.c
 !firmware/himax_arc/boot_probe/boot_probe.mk
+!firmware/himax_arc/uart_probe/
+!firmware/himax_arc/uart_probe/*.c
+!firmware/himax_arc/uart_probe/*.h
+!firmware/himax_arc/uart_probe/*.mk
 !firmware/himax_arc/tests/
 !firmware/himax_arc/tests/**
 !tools/

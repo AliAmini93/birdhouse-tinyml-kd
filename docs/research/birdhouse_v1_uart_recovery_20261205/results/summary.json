@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-05",
+  "status": "ZERO_WRITE_TEST_READY",
+  "conditional_candidate_status": "UART_CANDIDATE_READY_FOR_OWNER_REVIEW",
+  "research_base": "62c8481c36ac448a590fa8b6413769f051019492",
+  "branch_start": "1876161d84cc5706a68fe6f18b683bc60fe8f02c",
+  "branch": "research/birdhouse-v1-uart-recovery-20261205",
+  "sdk_commit": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+  "owner_report": {
+    "original_raw_rx_bytes_in_20s": 0,
+    "original_manual_resets_in_raw_window": 1,
+    "probe_signature": "repeating red pairs",
+    "probe_windows_after_initial_and_updated_bridge": [
+      "15s empty decoded text",
+      "15s empty decoded text"
+    ],
+    "raw_counts_for_decoded_windows": [
+      null,
+      null
+    ],
+    "led_continuity_during_com_opens": "unobserved",
+    "bridge_program_verification": "owner-reported matching tool hashes",
+    "runtime_bridge_version_readback": false,
+    "bridge_input_sha256": "5b0773315e923ce65b5c033b8b269d7ad396a088940a50f9cfe13ac3972d1d9c",
+    "bridge_padded_sha256": "478789c81acd02b2d0ff85bbe4c720c0a49b3dbfbe04f77e3e984376384bcfaa",
+    "original_app_entry": "unverified",
+    "probe_execution": "strong optical evidence"
+  },
+  "release_contract": {
+    "gates_both_directions_on_dtr": true,
+    "normal_uart_rx_requires_sync_low_and_normal_mode": true,
+    "uart_device": "BL702 UART0 to Himax UART1",
+    "bridge_descriptor_baud": 921600,
+    "ordinary_line_coding_reprograms_baud": false,
+    "installed_original_bridge_callback": "unknown",
+    "physical_rate": "unmeasured"
+  },
+  "next_owner_test": {
+    "image": "installed Boot Probe",
+    "performed": false,
+    "requires_separate_approval": true,
+    "firmware_writes": 0,
+    "com_opens": 1,
+    "serial_payload_writes": 0,
+    "manual_resets": 0,
+    "port": "COM6",
+    "baud": 921600,
+    "format": "8N1",
+    "handshake": "None",
+    "dtr": true,
+    "rts": false,
+    "window_ms_after_open": 15000,
+    "raw_byte_cap": 4096,
+    "expected_frame": "BHBOOT-261205\r\n"
+  },
+  "preserved_uf2_sha256": {
+    "original": "0eb316e68ba5b88c407d9f2f907891bab722820077e40de8d93f167d746f9cf8",
+    "boot_probe": "fec1740a5138a28c8d9adb6a079cd80dbba31d6a3f76a143076700026489e9e6"
+  },
+  "candidate": {
+    "physical_validation": "NOT_EXECUTED",
+    "private_uf2_path": ".local-tools/port-himax/uart-recovery-20261205-OFFLINE_ONLY/package/out/birdhouse_v1_uart_probe_OFFLINE_ONLY_do_not_deploy.uf2",
+    "elf": {
+      "sha256": "86b8c91d5863cfcc83240d0fb0adc4fb4a5b5e5c9fb5ace0d04345d1d25864a5",
+      "size_bytes": 98880
+    },
+    "image": {
+      "bytes": 192736,
+      "sha256": "28367bd89356d34dbc9a7844133f66c7e8f9fd8a1d2c41046a35cbc829b750dc",
+      "application_bytes": 53472,
+      "application_chunks": 1
+    },
+    "uf2": {
+      "bytes": 385536,
+      "blocks": 753,
+      "sha256": "ec02f2c32cb8242ccd16683e98ae066dd25ee10c3cd61ec65cfbdfa84f2e46eb",
+      "first_address": "0x10000000",
+      "end_address": "0x1002f100",
+      "family": "0xef32c892",
+      "end_exclusive": true
+    },
+    "two_clean_elf_builds_identical": true,
+    "two_sandboxed_images_identical": true,
+    "real_map_sha256": {
+      "arc-a": "4cada81d09836d7d222a9a727b3565b2201e088784481604382620ca6cf01eeb",
+      "arc-b": "8213518326667c1f34b83336e77d999b511f139317a946245deef9e5a2aa9a80"
+    },
+    "packaging_checks_passed": 40,
+    "sbs_items": 6,
+    "stored_bytes_including_ivt_marker": 48084,
+    "uf2_padding_bytes": 32,
+    "marker": "BH-UART-261205\r\n",
+    "identity_request": "ID?\r",
+    "identity_reply": "BH-ID-261205\r\n",
+    "capture_or_model_present": false,
+    "conditional_test_cost": {
+      "himax_uf2_transfers": 1,
+      "bl702_writes": 0,
+      "resets": 0,
+      "receive_only_opens": 1
+    },
+    "optional_identity_cost": {
+      "additional_opens": 1,
+      "additional_four_byte_payload_writes": 1
+    }
+  },
+  "offline_tests_passed": {
+    "compiled_transport": 12,
+    "v201_binary": 4,
+    "exact_candidate": 5,
+    "tooling": 11,
+    "listener_control_flow_mock": 6
+  },
+  "listener_native_powershell_tested": false,
+  "codex_hardware_actions": 0,
+  "p4_resolved": false,
+  "p1_permanent_quarantine": true,
+  "inference": "NOT_TESTED",
+  "bl_sdk_reference": {
+    "commit": "8742503a9e9aaa36462767b300f3c22b2935cc5e",
+    "license": "Apache-2.0",
+    "cache_sha256": {
+      "hal_gpio.c": "a31100a792906c9ae74d8756611f1002693fd303c00ea4d1b1b27e61cd460a89",
+      "hal_gpio.h": "0c9315d6bccb878afc78e969736e3fd4ded949ad6fe9c5f6cc6e58dfff0c866f",
+      "hal_uart.c": "cf040a993a98716b06051a1a154bf055a5d1a1b1118734a543cfef508afe3876",
+      "bl702_uart.h": "911f1267f4c653d0366c39a3ac90b0e162a99f4c698d0d8703e2708da10113f9",
+      "LICENSE": "454ec1d833e9da63aaa6f4d3f880c1c0f9ea6b8c77de1e441876f9e2cbf70615"
+    }
+  }
+}

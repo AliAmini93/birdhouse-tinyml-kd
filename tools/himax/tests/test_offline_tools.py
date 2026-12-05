@@ -62,6 +62,14 @@ class ToolsTest(unittest.TestCase):
                 self.assertEqual(p.returncode, 2, arg)
                 self.assertEqual(list(Path(out).iterdir()), [])
 
+    def test_uart_probe_rejects_mixed_modes_before_build(self):
+        for arg, message in [('BH_BOOT_PROBE=1', 'select one'), ('BH_LINK=0', 'only a job count'),
+                             ('flash', 'non-allowlisted')]:
+            p = subprocess.run([str(TOOLS / 'sdk_make.sh'), '/tmp/unused-bh-output', 'BH_UART_PROBE=1', arg],
+                               capture_output=True, text=True)
+            self.assertEqual(p.returncode, 2)
+            self.assertIn(message, p.stderr)
+
     def test_boot_probe_requires_nonempty_core_sections(self):
         names = sorted(pkg.BOOT_PROBE_SECTIONS - {'.sdata'})
         sections = [{'name': name, 'addr': 0, 'offset': 0, 'size': 4} for name in names]

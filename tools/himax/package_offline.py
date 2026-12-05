@@ -223,6 +223,7 @@ def main():
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--manifest", help="Birdhouse model manifest")
     mode.add_argument("--boot-probe", action="store_true", help="package the model-free Grove V1.1 boot probe")
+    mode.add_argument("--uart-probe", action="store_true", help="package the instrumented V1.1 UART diagnostic")
     ap.add_argument("--json-out")
     args = ap.parse_args()
 
@@ -254,8 +255,9 @@ def main():
     stored_names = [s[0] for s in stored]
     secs = elf_sections(args.toolchain_bin, args.elf)
     by_name = {s["name"]: s for s in secs}
-    required_sections = BOOT_PROBE_SECTIONS if args.boot_probe else STORED_SECTIONS
-    expected_sections = (STORED_SECTIONS & by_name.keys()) if args.boot_probe else STORED_SECTIONS
+    diagnostic = args.boot_probe or args.uart_probe
+    required_sections = BOOT_PROBE_SECTIONS if diagnostic else STORED_SECTIONS
+    expected_sections = (STORED_SECTIONS & by_name.keys()) if diagnostic else STORED_SECTIONS
     rep.add("content", "generator stored exactly the expected ELF sections",
             required_sections <= expected_sections and set(stored_names) == expected_sections, stored_names)
     for name, size_hex, addr_hex in stored:
@@ -338,11 +340,15 @@ def main():
             probes_ok += 1 if window in app else 0
     rep.add("content", "sampled windows of every stored ELF section are found in the image",
             probes > 10 and probes_ok == probes, f"{probes_ok}/{probes}")
-    if args.boot_probe:
-        rep.add("content", "boot probe heartbeat present and application/model markers absent",
-                b"BHBOOT-261205\r\n" in app and all(
+    if diagnostic:
+        marker = b"BH-UART-261205\r\n" if args.uart_probe else b"BHBOOT-261205\r\n"
+        rep.add("content", "diagnostic heartbeat present and application/model markers absent",
+                marker in app and all(
                     marker not in app for marker in (b"TFL3", b"BIRDSELFTEST", b"BIRDHOUSE RESULT seq=",
                                                      b"Edge Impulse firmware for Seeed")), "")
+        if args.uart_probe:
+            rep.add("content", "identity reply present and historical boot marker absent",
+                    b"BH-ID-261205\r\n" in app and b"BHBOOT-261205" not in app)
     else:
         manifest = json.load(open(args.manifest, encoding="utf-8"))
         rep.add("content", "console strings of the Birdhouse module are present",
@@ -382,9 +388,11 @@ def main():
 
     out_dir = os.path.join(work, "out")
     stem = "birdhouse_v1_boot_probe" if args.boot_probe else "birdhouse_candidate"
+    if args.uart_probe:
+        stem = "birdhouse_v1_uart_probe"
     img_path = os.path.join(out_dir, f"{stem}_output.img")
     uf2_path = os.path.join(out_dir, f"{stem}_OFFLINE_ONLY_do_not_deploy.uf2")
-    if not args.boot_probe or rep.ok:
+    if not diagnostic or rep.ok:
         os.makedirs(out_dir, exist_ok=True)
         open(img_path, "wb").write(image)
         open(uf2_path, "wb").write(uf2)

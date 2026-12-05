@@ -153,6 +153,7 @@ After the microphone hardware arrives:
 
 ## Documentation
 
+- [Grove Vision AI V1 UART recovery](docs/research/birdhouse_v1_uart_recovery_20261205/NEXT_PHYSICAL_TEST.md) records the verified v2.0.1 DTR gate and the owner-only zero-write test.
 - [Grove Vision AI V1 post-flash diagnosis](docs/research/birdhouse_v1_postflash_diagnosis_20261205/NEXT_EXPERIMENT_AND_DECISION.md), owner-observed first transfer and next boot experiment
 - [`docs/PROJECT_STATUS_AND_NEXT_STEP.md`](docs/PROJECT_STATUS_AND_NEXT_STEP.md): complete technical status and hardware blocker
 - [`docs/12_final_student_model_card.md`](docs/12_final_student_model_card.md): selected Student model card
