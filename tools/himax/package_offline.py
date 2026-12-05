@@ -46,12 +46,23 @@ APP_START = 0x22000
 # ELF sections the vendor image generator stores. Everything else must be RAM
 # that needs no initial content.
 STORED_SECTIONS = {".ivt", ".vector", ".text", ".read_only_data", ".data", ".rodata_in_data", ".sdata"}
+BOOT_PROBE_SECTIONS = STORED_SECTIONS - {".rodata_in_data"}
 # Dropped by the vendor flow although not zero; identical treatment in vendor builds.
 KNOWN_DROPPED_NONZERO = {".gcc_except_table"}
 
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def sbs_header_crc(data):
+    """CRC-16/MCRF4XX over the descriptor header after the prelude word."""
+    crc = 0xFFFF
+    for byte in data:
+        crc ^= byte
+        for _ in range(8):
+            crc = (crc >> 1) ^ (0x8408 if crc & 1 else 0)
+    return crc
 
 
 class Report:
@@ -138,7 +149,7 @@ def package(elf, work, toolchain_bin, rep, label):
     return open(out_img, "rb").read(), log
 
 
-def verify_application_payload(image, app_parts, secs, elf_bytes):
+def verify_application_payload(image, app_parts, secs, elf_bytes, *, required_sections=STORED_SECTIONS):
     """Verify payload AND destinations from the binary SBS descriptors.
 
     SDK 2.5.3 BLp has a 0x494-byte signing prefix per chunk. The descriptor
@@ -148,7 +159,7 @@ def verify_application_payload(image, app_parts, secs, elf_bytes):
     cryptographic-signature acceptance on hardware.
     """
     expected = {s["name"]: s for s in secs if s["name"] in STORED_SECTIONS}
-    if set(expected) != STORED_SECTIONS or not app_parts:
+    if not required_sections <= expected.keys() or not app_parts:
         raise ValueError("missing expected sections or application chunks")
     covered = {name: [] for name in expected}
     for i, part in enumerate(app_parts):
@@ -165,6 +176,8 @@ def verify_application_payload(image, app_parts, secs, elf_bytes):
         want_next = app_parts[i + 1]["addr"] - APP_START if i + 1 < len(app_parts) else 0xFFFFFFFF
         if nxt != want_next or base + header > end:
             raise ValueError("bad application next-header chain")
+        if sbs_header_crc(image[base + 4:base + header]) != prelude >> 16:
+            raise ValueError("application descriptor header CRC mismatch")
         source_end = header
         for j in range(count):
             off, kind, addr, size = struct.unpack_from("<4I", image, base + 16 + 16 * j)
@@ -207,7 +220,9 @@ def main():
     ap.add_argument("--elf", required=True)
     ap.add_argument("--work", required=True, help="work directory under .local-tools (recreated)")
     ap.add_argument("--toolchain-bin", required=True)
-    ap.add_argument("--manifest", required=True)
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--manifest", help="Birdhouse model manifest")
+    mode.add_argument("--boot-probe", action="store_true", help="package the model-free Grove V1.1 boot probe")
     ap.add_argument("--json-out")
     args = ap.parse_args()
 
@@ -237,10 +252,12 @@ def main():
     # ---- which ELF sections went into the image ------------------------------
     stored = re.findall(r"\['\d+', '([^']+)', '([0-9a-f]+)', '([0-9a-f]+)'", log)
     stored_names = [s[0] for s in stored]
-    rep.add("content", "generator stored exactly the expected ELF sections",
-            set(stored_names) == STORED_SECTIONS, stored_names)
     secs = elf_sections(args.toolchain_bin, args.elf)
     by_name = {s["name"]: s for s in secs}
+    required_sections = BOOT_PROBE_SECTIONS if args.boot_probe else STORED_SECTIONS
+    expected_sections = (STORED_SECTIONS & by_name.keys()) if args.boot_probe else STORED_SECTIONS
+    rep.add("content", "generator stored exactly the expected ELF sections",
+            required_sections <= expected_sections and set(stored_names) == expected_sections, stored_names)
     for name, size_hex, addr_hex in stored:
         s = by_name.get(name)
         rep.add("content", f"{name}: size and address in the image match the ELF",
@@ -301,12 +318,12 @@ def main():
     # ---- the application inside the image is this ELF ---------------------------
     app = image[APP_START:]
     try:
-        coverage = verify_application_payload(image, app_parts, secs, elf_bytes)
+        coverage = verify_application_payload(image, app_parts, secs, elf_bytes,
+                                              required_sections=required_sections)
         rep.add("content", "every stored ELF byte and destination verified in actual image descriptors", True,
                 f"{coverage} bytes (including special IVT marker)")
     except ValueError as e:
         rep.add("content", "every stored ELF byte and destination verified in actual image descriptors", False, str(e))
-    manifest = json.load(open(args.manifest, encoding="utf-8"))
     probes_ok, probes = 0, 0
     for s in secs:
         if s["name"] not in STORED_SECTIONS or s["size"] < 64:
@@ -321,11 +338,18 @@ def main():
             probes_ok += 1 if window in app else 0
     rep.add("content", "sampled windows of every stored ELF section are found in the image",
             probes > 10 and probes_ok == probes, f"{probes_ok}/{probes}")
-    rep.add("content", "console strings of the Birdhouse module are present",
-            b"BIRDHOUSE RESULT seq=" in app and b"BIRDSELFTEST" in app, "")
-    model_sec = by_name.get(".read_only_data")
-    rep.add("content", "model identifier 'TFL3' and manifest size are consistent with the stored data section",
-            model_sec is not None and manifest["size_bytes"] < model_sec["size"] and b"TFL3" in app, "")
+    if args.boot_probe:
+        rep.add("content", "boot probe heartbeat present and application/model markers absent",
+                b"BHBOOT-261205\r\n" in app and all(
+                    marker not in app for marker in (b"TFL3", b"BIRDSELFTEST", b"BIRDHOUSE RESULT seq=",
+                                                     b"Edge Impulse firmware for Seeed")), "")
+    else:
+        manifest = json.load(open(args.manifest, encoding="utf-8"))
+        rep.add("content", "console strings of the Birdhouse module are present",
+                b"BIRDHOUSE RESULT seq=" in app and b"BIRDSELFTEST" in app, "")
+        model_sec = by_name.get(".read_only_data")
+        rep.add("content", "model identifier 'TFL3' and manifest size are consistent with the stored data section",
+                model_sec is not None and manifest["size_bytes"] < model_sec["size"] and b"TFL3" in app, "")
 
     # ---- determinism -----------------------------------------------------------
     if image2 is not None:
@@ -357,11 +381,13 @@ def main():
             info["first_address"] == fac_info["first_address"], f"{info['families']} {info['first_address']}")
 
     out_dir = os.path.join(work, "out")
-    os.makedirs(out_dir, exist_ok=True)
-    img_path = os.path.join(out_dir, "birdhouse_candidate_output.img")
-    uf2_path = os.path.join(out_dir, "birdhouse_candidate_OFFLINE_ONLY_do_not_deploy.uf2")
-    open(img_path, "wb").write(image)
-    open(uf2_path, "wb").write(uf2)
+    stem = "birdhouse_v1_boot_probe" if args.boot_probe else "birdhouse_candidate"
+    img_path = os.path.join(out_dir, f"{stem}_output.img")
+    uf2_path = os.path.join(out_dir, f"{stem}_OFFLINE_ONLY_do_not_deploy.uf2")
+    if not args.boot_probe or rep.ok:
+        os.makedirs(out_dir, exist_ok=True)
+        open(img_path, "wb").write(image)
+        open(uf2_path, "wb").write(uf2)
 
     rep.facts["image"] = {"bytes": len(image), "sha256": sha256(image), "application_bytes": len(app),
                           "application_chunks": len(app_parts)}
@@ -372,7 +398,8 @@ def main():
         "edge_impulse_prebuilt": rep.facts.get("edge_impulse_prebuilt_image_bytes")}
     rep.facts["generator_version"] = (re.search(r"Image Gen Tool Ver: ([\d .]+)", log) or [None, ""])[1].replace(" ", "")
     rep.facts["sandbox"] = "bubblewrap: read-only root, new private work dir, no devices, no /sys, /run or /media, no network"
-    rep.facts["outputs_local_only"] = [os.path.relpath(img_path, REPO), os.path.relpath(uf2_path, REPO)]
+    rep.facts["outputs_local_only"] = (
+        [os.path.relpath(img_path, REPO), os.path.relpath(uf2_path, REPO)] if os.path.isdir(out_dir) else [])
 
     result = {"status": "PASS" if rep.ok else "FAIL", "checks": rep.checks, "facts": rep.facts,
               "note": "Packaging success is not permission to deploy."}

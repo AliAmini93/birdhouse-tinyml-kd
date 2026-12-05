@@ -1,13 +1,16 @@
 # Birdhouse on the Himax HX6537-A (Seeed Grove Vision AI V1)
 
-Status: firmware candidate built and validated **offline**. It has not been flashed; no result in
-this directory comes from the physical board.
+2026-12-05 status. The owner completed one Windows UF2 transfer. USB CDC enumerated and
+the first completed AT test returned an empty text response. Himax boot and inference
+remain unverified. The [post-flash decision](../../docs/research/birdhouse_v1_postflash_diagnosis_20261205/NEXT_EXPERIMENT_AND_DECISION.md)
+records the owner-only boot observation and the offline V1.1 diagnostic candidate.
 
 ## Layout
 
 | Path | Content |
 |---|---|
 | `birdhouse/` | The module linked into the vendor firmware: capture, PDM adapter, runtime, model wrapper, diagnostics, Himax glue, operator overlay, build overlay |
+| `boot_probe/` | Optional V1.1 ARC diagnostic with a Himax LED pattern and UART1 heartbeat. The [build report](../../docs/research/birdhouse_v1_postflash_diagnosis_20261205/BUILD_VALIDATION.md) records its offline package. |
 | `tests/` | Host tests: emulation of the vendor audio library, capture/adapter/runtime suites, inference test on the vendor TFLite Micro sources |
 | `experiments/` | Earlier step-by-step experiments (stage 24–50). Superseded and kept for history; not part of the candidate. The stage50 build could not run the model (see the reports). |
 

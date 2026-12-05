@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-05",
+  "status": "NEXT_TEST_READY",
+  "candidate_status": "DIAGNOSTIC_CANDIDATE_READY_FOR_OWNER_REVIEW",
+  "branch": "research/birdhouse-v1-postflash-diagnosis-20261205",
+  "research_base": "44cc75b98c5b7f2cdc90fececb550a4566bef493",
+  "previous_model_only_audit": "3677b3890acdbe3648ce629a48c15dc63ab9e103",
+  "deployed_application_commit": "0030d091c81331941ed1c967e9c36abd063872de",
+  "sdk_commit": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+  "owner_observed": {
+    "status": ["HOST_TRANSFER_OBSERVED", "USB_CDC_PRESENT", "AT_RESPONSE_EMPTY", "HIMAX_BOOT_UNKNOWN", "INFERENCE_NOT_TESTED"],
+    "uf2_transfers": 1,
+    "bridge_reported_build": "2d5b48b",
+    "usb_cdc_after_copy": true,
+    "target_readback": false
+  },
+  "original_verified": {
+    "uf2_bytes": 1260032,
+    "uf2_blocks": 2461,
+    "uf2_sha256": "0eb316e68ba5b88c407d9f2f907891bab722820077e40de8d93f167d746f9cf8",
+    "elf_bytes": 1667964,
+    "elf_sha256": "3e350b171ed79ae9cdc96d635475b9f6de921288adbc29aab34905d96db41eee",
+    "model_bytes": 59760,
+    "model_sha256": "9e04d17723b87f9acbba3030c23e1e50b551493125e9bf7dc0aeb27f0b12db55",
+    "model_reconstructed_in_exact_image": true
+  },
+  "leading_unresolved": [
+    "early startup before AT, including the reachable unbounded P4 ready wait",
+    "BL702 handoff, flash switching, reset or CDC to UART",
+    "durable programming, boot acceptance or running image identity",
+    "host transport/read timing",
+    "AT receive, registration or parser"
+  ],
+  "next_owner_test": {
+    "performed": false,
+    "approval_required": true,
+    "manual_himax_resets_max": 1,
+    "flash_writes": 0,
+    "serial_transmit": 0,
+    "com_opens": 1,
+    "baud": 921600,
+    "receive_window_ms": 20000,
+    "receive_cap_bytes": 8192,
+    "procedure": "../NEXT_EXPERIMENT_AND_DECISION.md"
+  },
+  "probe_offline": {
+    "physical_validation": "NOT_EXECUTED",
+    "private_uf2_path": ".local-tools/port-himax/postflash-20261205-OFFLINE_ONLY/package-native-verified/out/birdhouse_v1_boot_probe_OFFLINE_ONLY_do_not_deploy.uf2",
+    "uf2_bytes": 385024,
+    "uf2_blocks": 752,
+    "uf2_family": "0xef32c892",
+    "address_start": "0x10000000",
+    "address_end_exclusive": "0x1002f000",
+    "uf2_sha256": "fec1740a5138a28c8d9adb6a079cd80dbba31d6a3f76a143076700026489e9e6",
+    "elf_bytes": 98744,
+    "elf_sha256": "18a844194f2af0c97668c0fb588e8326a1f1cf404a1ab95d3ecdc12740d87bdb",
+    "image_bytes": 192352,
+    "image_sha256": "6bb8150069cecbf4cc5676475a702f9cb156c6e2e1ce936847eccc5fece1c0df",
+    "elf_builds_identical": true,
+    "packaging_runs_identical": true,
+    "packaging_checks_passed": 39,
+    "focused_tests_passed": 5,
+    "independent_uf2_layout_sbs_crc_and_elf_check": "PASS",
+    "uart_marker": "BHBOOT-261205",
+    "led_marker": "repeating red pairs on RGB6 / HX PGPIO4",
+    "model_and_capture_present": false
+  },
+  "p1_permanent_quarantine_in_frozen_application": true,
+  "p4_closed": false,
+  "board_programming_verified": false,
+  "codex_hardware_actions": 0,
+  "inference": "NOT_TESTED"
+}

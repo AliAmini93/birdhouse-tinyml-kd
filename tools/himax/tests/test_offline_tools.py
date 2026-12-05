@@ -54,6 +54,24 @@ class ToolsTest(unittest.TestCase):
             p = subprocess.run([str(TOOLS / 'sdk_make.sh'), '/tmp/unused-bh-output', arg], capture_output=True)
             self.assertEqual(p.returncode, 2, arg)
 
+    def test_boot_probe_wrapper_refuses_other_build_modes(self):
+        with tempfile.TemporaryDirectory() as out:
+            for arg in ('flash', 'BH_LINK=0', 'bh_tflm_config'):
+                p = subprocess.run([str(TOOLS / 'sdk_make.sh'), out, 'BH_BOOT_PROBE=1', arg],
+                                   capture_output=True)
+                self.assertEqual(p.returncode, 2, arg)
+                self.assertEqual(list(Path(out).iterdir()), [])
+
+    def test_boot_probe_requires_nonempty_core_sections(self):
+        names = sorted(pkg.BOOT_PROBE_SECTIONS - {'.sdata'})
+        sections = [{'name': name, 'addr': 0, 'offset': 0, 'size': 4} for name in names]
+        with self.assertRaisesRegex(ValueError, 'missing expected sections'):
+            pkg.verify_application_payload(b'', [{'addr': 0, 'size': 0}], sections, b'',
+                                           required_sections=pkg.BOOT_PROBE_SECTIONS)
+
+    def test_sbs_descriptor_checksum(self):
+        self.assertEqual(pkg.sbs_header_crc(b'123456789'), 0x6F91)
+
     def test_invalid_uf2_and_empty_image(self):
         with self.assertRaises(ValueError): uf2.pack(b'')
         data = uf2.pack(bytes(range(256)))
@@ -83,7 +101,7 @@ class ToolsTest(unittest.TestCase):
         self.assertGreater(pkg.verify_application_payload(image, parts, secs, elf), 470000)
         # A code byte far away from the old sampled windows, a destination,
         # chain pointer, marker, missing chunk, and truncation must all fail.
-        for offset in (0x24000, 0x22000 + 0x494 + 36, 0x22000 + 0x494 + 12,
+        for offset in (0x24000, 0x22000 + 0x494 + 2, 0x22000 + 0x494 + 36, 0x22000 + 0x494 + 12,
                        0x22000 + 0x494 + 64):
             bad = bytearray(image); bad[offset] ^= 1
             with self.assertRaises(ValueError, msg=hex(offset)):

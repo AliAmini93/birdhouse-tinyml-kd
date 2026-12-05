@@ -92,6 +92,9 @@ firmware/**/build_*.log
 # Himax V1 implementation: own sources, host tests and tools only.
 !firmware/himax_arc/birdhouse/
 !firmware/himax_arc/birdhouse/**
+!firmware/himax_arc/boot_probe/
+!firmware/himax_arc/boot_probe/boot_probe.c
+!firmware/himax_arc/boot_probe/boot_probe.mk
 !firmware/himax_arc/tests/
 !firmware/himax_arc/tests/**
 !tools/

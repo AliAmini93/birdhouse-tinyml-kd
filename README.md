@@ -153,6 +153,7 @@ After the microphone hardware arrives:
 
 ## Documentation
 
+- [Grove Vision AI V1 post-flash diagnosis](docs/research/birdhouse_v1_postflash_diagnosis_20261205/NEXT_EXPERIMENT_AND_DECISION.md), owner-observed first transfer and next boot experiment
 - [`docs/PROJECT_STATUS_AND_NEXT_STEP.md`](docs/PROJECT_STATUS_AND_NEXT_STEP.md): complete technical status and hardware blocker
 - [`docs/12_final_student_model_card.md`](docs/12_final_student_model_card.md): selected Student model card
 - [`docs/19_optimized_fft_preprocessing.md`](docs/19_optimized_fft_preprocessing.md): optimized preprocessing implementation

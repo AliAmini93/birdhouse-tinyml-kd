@@ -20,14 +20,25 @@ if [ $# -lt 1 ]; then
   exit 2
 fi
 OUT="$1"; shift
+BOOT_PROBE=0
+MAKE_ARGS=()
 
 for arg in "$@"; do
   case "$arg" in
+    BH_BOOT_PROBE=1) BOOT_PROBE=1 ;;
     bh_tflm_config|BH_LINK=[01]|BH_TFLM_OVERLAY=[01]|BH_STACK_USAGE=[01]) ;;
     -j[1-9]*) [[ "$arg" =~ ^-j[1-9][0-9]*$ ]] || exit 2 ;;
     *) echo "refusing non-allowlisted make argument '$arg'" >&2; exit 2 ;;
   esac
+  if [[ "$arg" != BH_BOOT_PROBE=1 ]]; then
+    MAKE_ARGS+=("$arg")
+  fi
 done
+if [[ "$BOOT_PROBE" == 1 ]]; then
+  for arg in "${MAKE_ARGS[@]}"; do
+    [[ "$arg" =~ ^-j[1-9][0-9]*$ ]] || { echo "boot probe accepts only a job count" >&2; exit 2; }
+  done
+fi
 # Inherited make options can inject makefiles/recipes even with no CLI target.
 unset MAKEFLAGS MFLAGS GNUMAKEFLAGS MAKEFILES
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1794355200}"
@@ -46,9 +57,14 @@ case "$OUT" in *" "*) echo "out-dir must not contain spaces: $OUT" >&2; exit 1;;
 case "$REPO" in *" "*) echo "repository path must not contain spaces" >&2; exit 1;; esac
 
 export PATH="$TOOLCHAIN_BIN:$PATH"
+if [[ "$BOOT_PROBE" == 1 ]]; then
+  exec make -C "$SDK" -f makefile -f "$REPO/firmware/himax_arc/boot_probe/boot_probe.mk" \
+    APP_TYPE=edge_impulse_visionai OUT_DIR_ROOT="$OUT" BH_REPO="$REPO" \
+    APPL_OBJS="$OUT/boot_probe.o" SCENARIO_APP_OBJS= all "${MAKE_ARGS[@]}"
+fi
 exec make -C "$SDK" -f makefile -f "$REPO/firmware/himax_arc/birdhouse/build/birdhouse_overlay.mk" \
   APP_TYPE=edge_impulse_visionai \
   OUT_DIR_ROOT="$OUT" \
   BH_REPO="$REPO" \
   BH_OBJ="$OUT/birdhouse" \
-  "$@"
+  "${MAKE_ARGS[@]}"
