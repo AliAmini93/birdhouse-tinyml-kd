@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-07",
+  "source": "owner-provided Windows PowerShell output; not independently witnessed",
+  "status": "HIMAX_TO_WINDOWS_UART_TX_VERIFIED",
+  "prior_offline_commit": "e9e430d737df7cfe393e2c151d26906a881cd200",
+  "installed_probe_sha256_expected": "fec1740a5138a28c8d9adb6a079cd80dbba31d6a3f76a143076700026489e9e6",
+  "bridge": "owner-reported verified Seeed v2.0.1 programming on 2026-12-05",
+  "session": {
+    "port": "COM6",
+    "baud": 921600,
+    "format": "8N1",
+    "handshake": "None",
+    "dtr": true,
+    "rts": false,
+    "window_ms": 15000,
+    "opens": 1,
+    "application_payload_writes": 0,
+    "firmware_writes_in_test": 0,
+    "manual_resets_in_script": 0
+  },
+  "observed": {
+    "opened": true,
+    "rx_bytes": 150,
+    "complete_matching_frames": 10,
+    "frame_bytes": 15,
+    "frame_hex": "42-48-42-4F-4F-54-2D-32-36-31-32-30-35-0D-0A",
+    "chunk_t_ms": [
+      386,
+      1899,
+      3400,
+      4900,
+      6384,
+      7884,
+      9415,
+      10899,
+      12399,
+      13883
+    ],
+    "chunk_sizes": [
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "interarrival_ms": [
+      1513,
+      1501,
+      1500,
+      1484,
+      1500,
+      1531,
+      1484,
+      1500,
+      1484
+    ],
+    "mean_interarrival_ms": 1499.6666666666667,
+    "min_interarrival_ms": 1484,
+    "max_interarrival_ms": 1531,
+    "mismatching_bytes_in_observed_frames": 0,
+    "stop_error_reported": false,
+    "led_continuity_during_session": "not reported",
+    "usb_transition_during_session": "not reported"
+  },
+  "limits": {
+    "host_to_himax_rx": "NOT_TESTED",
+    "original_full_app_entry": "NOT_VERIFIED",
+    "bridge_old_dtr_true": "NOT_TESTED",
+    "p4": "OPEN",
+    "p1": "PERMANENT_QUARANTINE",
+    "model_inference": "NOT_TESTED",
+    "physical_waveform": "NOT_MEASURED",
+    "target_readback": "NOT_PERFORMED",
+    "loss_rate": "not established; no independent transmitted-frame count"
+  },
+  "next": "Boot-first full Birdhouse candidate, no conditional UART-only probe deployment; preserve both probe artifacts; separate owner approval for one physical Himax transfer and subsequent capture."
+}
