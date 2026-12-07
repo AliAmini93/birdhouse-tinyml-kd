@@ -47,6 +47,10 @@ APP_START = 0x22000
 # that needs no initial content.
 STORED_SECTIONS = {".ivt", ".vector", ".text", ".read_only_data", ".data", ".rodata_in_data", ".sdata"}
 BOOT_PROBE_SECTIONS = STORED_SECTIONS - {".rodata_in_data"}
+# .rodata_in_data is an input section of the MLI library (mli_helpers.o) and of
+# nothing else. An application that links no MLI code has no such section; the
+# model-init profile must not have it.
+NO_MLI_SECTIONS = BOOT_PROBE_SECTIONS
 # Dropped by the vendor flow although not zero; identical treatment in vendor builds.
 KNOWN_DROPPED_NONZERO = {".gcc_except_table"}
 
@@ -225,6 +229,13 @@ def boot_first_checks(app, build_id, manifest):
             ("vendor application and probe markers are absent", not any(x in app for x in absent))]
 
 
+def model_init_checks(app):
+    """Content added by the model-init recovery profile: (name, ok) pairs."""
+    present = (b"BIRDHOUSE MODELTEST verdict=", b"BIRDHOUSE MODELDIAG stage=", b"BIRDHOUSE MODELDIAG arena size=",
+               b"BIRDHOUSE INFO guard=model-init kernels=reference")
+    return [("model-init guard, diagnostic and self-test verdict strings are present", all(x in app for x in present))]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--elf", required=True)
@@ -236,10 +247,16 @@ def main():
     mode.add_argument("--uart-probe", action="store_true", help="package the instrumented V1.1 UART diagnostic")
     ap.add_argument("--boot-first", metavar="BUILD_ID",
                     help="with --manifest: a boot-first image carrying this identity")
+    ap.add_argument("--model-init", metavar="BUILD_ID",
+                    help="with --manifest: a boot-first image with the model-init recovery profile")
     ap.add_argument("--json-out")
     args = ap.parse_args()
+    if args.model_init:
+        if args.boot_first and args.boot_first != args.model_init:
+            ap.error("--model-init and --boot-first name different builds")
+        args.boot_first = args.model_init  # every boot-first check applies
     if args.boot_first and not args.manifest:
-        ap.error("--boot-first needs --manifest")
+        ap.error("--boot-first and --model-init need --manifest")
 
     attached = board_present()
     if attached:
@@ -272,6 +289,10 @@ def main():
     diagnostic = args.boot_probe or args.uart_probe
     required_sections = BOOT_PROBE_SECTIONS if diagnostic else STORED_SECTIONS
     expected_sections = (STORED_SECTIONS & by_name.keys()) if diagnostic else STORED_SECTIONS
+    if args.model_init:
+        required_sections = expected_sections = NO_MLI_SECTIONS
+        rep.add("content", "no MLI data section in the ELF (.rodata_in_data), as the profile links no MLI code",
+                ".rodata_in_data" not in by_name, sorted(by_name.keys() & STORED_SECTIONS))
     rep.add("content", "generator stored exactly the expected ELF sections",
             required_sections <= expected_sections and set(stored_names) == expected_sections, stored_names)
     for name, size_hex, addr_hex in stored:
@@ -374,6 +395,10 @@ def main():
             for name, ok in boot_first_checks(app, args.boot_first, manifest):
                 rep.add("content", name, ok)
             rep.facts["boot_first_build_id"] = args.boot_first
+        if args.model_init:
+            for name, ok in model_init_checks(app):
+                rep.add("content", name, ok)
+            rep.facts["model_init_build_id"] = args.model_init
 
     # ---- determinism -----------------------------------------------------------
     if image2 is not None:
@@ -410,6 +435,8 @@ def main():
         stem = "birdhouse_v1_uart_probe"
     if args.boot_first:
         stem = "birdhouse_v1_boot_first"
+    if args.model_init:
+        stem = "birdhouse_v1_model_init"
     img_path = os.path.join(out_dir, f"{stem}_output.img")
     uf2_path = os.path.join(out_dir, f"{stem}_OFFLINE_ONLY_do_not_deploy.uf2")
     if not (diagnostic or args.boot_first) or rep.ok:

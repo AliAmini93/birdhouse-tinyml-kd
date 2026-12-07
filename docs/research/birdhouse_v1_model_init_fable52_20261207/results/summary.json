@@ -1,0 +1,251 @@
+{
+  "status": "MODEL_INIT_FIX_OFFLINE_READY_FOR_OWNER_REVIEW",
+  "date": "2026-12-07",
+  "scope": "Offline engineering only. No device access, no deployment. Host and binary results are not on-device proof; ARC inference is not verified offline.",
+  "baseline": {
+    "evidence_commit": "4c51357c6e9d914dd3e7aef5014d4c6c69d76efd",
+    "installed_build_id": "BHF1-1a2f50dce4f6e80a",
+    "installed_uf2_sha256": "e1cf67947e65a2676dfcddaaeffb149c962781884934ef9dacf6073b84988e58",
+    "installed_elf_sha256": "279314a6b394597a14c19d5ee37a101350a7ddc218e1fdba09cbe0be532a0e63",
+    "observed": [
+      "BIRDHOUSE MODEL status=ALLOCATE_TENSORS arena_size=262144 arena_used=0",
+      "BIRDHOUSE RUN queued=0 rc=-6",
+      "BIRDHOUSE GATE refused=model_init"
+    ],
+    "sdk_pin": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f"
+  },
+  "root_cause": {
+    "proven_on_pc_from_vendor_source": "The ARC variant of DEPTHWISE_CONV_2D returns from Prepare with four temporary tensors (12 buffers) allocated; the interpreter ignores the failed per-node bookkeeping, plans an ownerless scratch request and fails the checked reset after the plan.",
+    "first_failing_node": 1,
+    "operator": "DEPTHWISE_CONV_2D",
+    "nodes_affected": 5,
+    "inferred_for_the_board": "Execution continues past the store through the unset pointer (the board has memory at address 0) to the checked reset, which yields ALLOCATE_TENSORS. The effect of that store on the board is not known.",
+    "excluded": [
+      "arena capacity",
+      "operator registration",
+      "arena alignment",
+      "PDM or audio"
+    ],
+    "second_vendor_defect": "With the leak handed back, the vendor slicing copies 33000 bytes into 32456 bytes left in a 32 KiB scratch bank at the first inference (node 1)."
+  },
+  "fix": {
+    "profile": "BH_MODEL_INIT=1 (opt-in): boot-first application plus firmware/himax_arc/model_init",
+    "kernels": {
+      "CONV_2D": "first-party registration, SDK ConvPrepare, SDK reference_integer_ops::ConvPerChannel",
+      "DEPTHWISE_CONV_2D": "first-party registration, SDK DepthwiseConvPrepare, SDK reference_integer_ops::DepthwiseConvPerChannel",
+      "FULLY_CONNECTED": "first-party registration, SDK CalculateOpDataFullyConnected, SDK reference_integer_ops::FullyConnected",
+      "MEAN": "SDK kernel, unchanged",
+      "LOGISTIC": "SDK kernel, unchanged"
+    },
+    "mli_functions_linked": 0,
+    "arena_bytes": 262144,
+    "selftest_tolerance": 0,
+    "threshold_q": 45,
+    "unchanged": [
+      "model bytes",
+      "operator contract",
+      "capture and preprocessing arithmetic",
+      "threshold",
+      "DMA and interrupt guards",
+      "model before PDM",
+      "one capture attempt per boot",
+      "no audio or model activity at boot or identity"
+    ]
+  },
+  "candidate": {
+    "uf2_private_path": ".local-tools/port-himax/model-init-fable52-20261207-OFFLINE_ONLY/package-c1/out/birdhouse_v1_model_init_OFFLINE_ONLY_do_not_deploy.uf2",
+    "uf2_bytes": 853504,
+    "uf2_blocks": 1667,
+    "uf2_sha256": "e3359a3f1e111a2716f662af9173bb6ed41e626be9a61176023cae2870298b42",
+    "uf2_family": "0xef32c892",
+    "first_address": "0x10000000",
+    "end_address": "0x10068300",
+    "image_bytes": 426512,
+    "image_sha256": "2d970291990b726ba555add88e8310df98d8c931801b64681f6903a5207e10aa",
+    "elf_sha256": "381b396b6ec31d0b9ddbc6933db78ee156d2c9b456d4644b8abe888230e41e2c",
+    "elf_bytes": 955664,
+    "build_id": "BHF1-2bd9272eea95ad35",
+    "source_sha256": "2bd9272eea95ad35c4feaf5c444d8d873114fc40d869c6cbf59c1df5a361fbaa",
+    "model_sha256": "9e04d17723b87f9acbba3030c23e1e50b551493125e9bf7dc0aeb27f0b12db55",
+    "deployed": false
+  },
+  "reproducibility": {
+    "clean_builds_identical": true,
+    "sandboxed_package_runs_identical": true,
+    "earlier_modes_rebuild_byte_identical": [
+      "original full application",
+      "boot probe",
+      "uart probe",
+      "boot-first"
+    ],
+    "installed_uf2_reproduced_by_changed_packager": true
+  },
+  "binary_audit": {
+    "status": "PASS",
+    "checks": 175,
+    "failed": 0,
+    "by_group": {
+      "content": 1,
+      "pdm": 15,
+      "startup": 5,
+      "serial": 5,
+      "loops": 6,
+      "memory": 10,
+      "object": 1,
+      "delta": 8,
+      "original": 1,
+      "operators": 88,
+      "kernels": 4,
+      "gate": 12,
+      "model-only": 7,
+      "stack": 4,
+      "stack-model": 8
+    },
+    "delta_against_installed": {
+      "shared": 1145,
+      "equal": 1139,
+      "changed": 6,
+      "added": 85,
+      "removed": 104
+    },
+    "memory": {
+      "ICCM1": {
+        "used": 141272,
+        "length": 327680,
+        "free": 186408
+      },
+      "SYSTEM0": {
+        "used": 572488,
+        "length": 1439744,
+        "free": 867256
+      },
+      "DCCM": {
+        "used": 52496,
+        "length": 253952,
+        "free": 201456
+      }
+    },
+    "heap_bytes": 201456,
+    "stack_bytes": 8188,
+    "stack_frame_sums_not_a_bound": {
+      "selftest_inference": 512,
+      "capture_inference": 468,
+      "bring_up": 728,
+      "diagnostic_print": 752
+    }
+  },
+  "packaging": {
+    "status": "PASS",
+    "checks": 44,
+    "failed": 0,
+    "application_chunks": 5,
+    "adapted_check": "For this profile the packager requires the MLI data section .rodata_in_data to be absent and exactly the six remaining sections stored; the first attempt with the seven-section rule was refused and is kept."
+  },
+  "pc_tests": {
+    "each_run_also_with_asan_ubsan": true,
+    "existing_tests_earlier_profile": {
+      "suites": 9,
+      "checks": 2014,
+      "failed": 0
+    },
+    "negative_control_vendor_configuration": {
+      "checks": 1,
+      "result": "blocked at Invoke as required"
+    },
+    "board_failure_reproduction": {
+      "checks": 3,
+      "outcome": "NULL_STORE",
+      "failed": 0
+    },
+    "new_profile_pc_kernels": {
+      "model_guard": 456,
+      "model_gate": 171,
+      "failed": 0
+    },
+    "new_profile_board_kernel_selection_mock_mli": {
+      "model_guard": 428,
+      "model_gate": 171,
+      "failed": 0
+    },
+    "reference_vectors": {
+      "count": 28,
+      "differing": 0,
+      "max_abs_diff": 0
+    },
+    "selftest_steps": {
+      "count": 8,
+      "expected_q": [
+        -128,
+        -125,
+        -89,
+        12,
+        100,
+        116,
+        116,
+        116
+      ],
+      "max_abs_diff": 0
+    },
+    "arena_pc_64bit": {
+      "used_bytes": 148736,
+      "minimum_bytes": 149552,
+      "margin_at_256KiB": 112592,
+      "sizes_below_minimum_tested": 1406,
+      "sdk_faults_below_minimum": 0
+    },
+    "sanitizer_reports_in_first_party_code": 0,
+    "sanitizer_reports_in_sdk_code": "expected: the reproduced defect (micro_allocator.cc:108) and the injected-refusal case"
+  },
+  "tool_tests": {
+    "test_model_init": 43,
+    "test_boot_first": 46,
+    "test_first_capture_plan": 8,
+    "test_offline_tools": "11 (1 skipped)",
+    "test_pdm_quiescence": 4,
+    "test_uart_candidate_and_release": "5 (1 skipped)",
+    "node": 17,
+    "not_run": [
+      "test_deployment_barriers.py",
+      "test_pdm_safety.py"
+    ],
+    "not_run_reason": "need the 2026-11 candidate ELF (sha256 8a280fa470c5e6a40b10a941a4e1fe99625233e8d28253b6bcfe4104aff7142f), not among the artifacts copied for this work"
+  },
+  "model_only_test": {
+    "command": "AT+BIRDSELFTEST",
+    "requires": [
+      "identity answered in this boot",
+      "no transmit fault",
+      "model not locked"
+    ],
+    "uses": "no microphone, PDM, DMA, capture or dump",
+    "pass": "eight exact outputs; verdict=PASS; LED five blips per 2 s",
+    "state_after_pass": "ready=1 invokes=8 seq=8 state=DONE armed=0 run_attempted=0 pdm=NEVER_INITIALIZED",
+    "failure": "verdict=LOCKED with stage; model locked until next boot; LED 1 s on, 1 s off; capture refused"
+  },
+  "unknown_until_measured_on_the_board": [
+    "ARC arithmetic of the first-party kernels",
+    "inference time (no watchdog)",
+    "arena tail and free bytes on a 32-bit target",
+    "stack depth",
+    "effect of the store at address 0 in the installed build"
+  ],
+  "session": {
+    "requested": {
+      "model": "claude-fable-5-2",
+      "effort": "xhigh",
+      "permission_mode": "auto",
+      "interactive": true
+    },
+    "local_evidence": {
+      "env_CLAUDE_CODE_EFFORT_LEVEL": "xhigh",
+      "session_metadata_model": "claude-fable-5-2",
+      "session_metadata_effort": "xhigh",
+      "session_metadata_permission_mode": "auto",
+      "claude_code_version": "2.1.337",
+      "other_model_ids_seen": 0,
+      "fallback_observed": false
+    },
+    "actual_backend": "unknown"
+  },
+  "next_step": "Owner review of NEXT_OWNER_TEST.md. No transfer, no command and no capture is authorised by this work."
+}

@@ -23,6 +23,7 @@ OUT="$1"; shift
 BOOT_PROBE=0
 UART_PROBE=0
 BOOT_FIRST=0
+MODEL_INIT=0
 MAKE_ARGS=()
 
 for arg in "$@"; do
@@ -30,18 +31,20 @@ for arg in "$@"; do
     BH_BOOT_PROBE=1) BOOT_PROBE=1 ;;
     BH_UART_PROBE=1) UART_PROBE=1 ;;
     BH_BOOT_FIRST=1) BOOT_FIRST=1 ;;
+    BH_MODEL_INIT=1) MODEL_INIT=1 ;;
     bh_tflm_config|BH_LINK=[01]|BH_TFLM_OVERLAY=[01]|BH_STACK_USAGE=[01]) ;;
     -j[1-9]*) [[ "$arg" =~ ^-j[1-9][0-9]*$ ]] || exit 2 ;;
     *) echo "refusing non-allowlisted make argument '$arg'" >&2; exit 2 ;;
   esac
-  if [[ "$arg" != BH_BOOT_PROBE=1 && "$arg" != BH_UART_PROBE=1 && "$arg" != BH_BOOT_FIRST=1 ]]; then
+  if [[ "$arg" != BH_BOOT_PROBE=1 && "$arg" != BH_UART_PROBE=1 && "$arg" != BH_BOOT_FIRST=1 &&
+        "$arg" != BH_MODEL_INIT=1 ]]; then
     MAKE_ARGS+=("$arg")
   fi
 done
-if (( BOOT_PROBE + UART_PROBE + BOOT_FIRST > 1 )); then
+if (( BOOT_PROBE + UART_PROBE + BOOT_FIRST + MODEL_INIT > 1 )); then
   echo "select one build mode" >&2; exit 2
 fi
-if (( BOOT_FIRST )); then
+if (( BOOT_FIRST || MODEL_INIT )); then
   # The application is fixed: no switch may drop the operator overlay or stack data.
   for arg in "${MAKE_ARGS[@]}"; do
     [[ "$arg" =~ ^-j[1-9][0-9]*$ || "$arg" == bh_tflm_config ]] || {
@@ -71,10 +74,19 @@ case "$OUT" in *" "*) echo "out-dir must not contain spaces: $OUT" >&2; exit 1;;
 case "$REPO" in *" "*) echo "repository path must not contain spaces" >&2; exit 1;; esac
 
 export PATH="$TOOLCHAIN_BIN:$PATH"
-if [[ "$BOOT_FIRST" == 1 ]]; then
+if [[ "$BOOT_FIRST" == 1 || "$MODEL_INIT" == 1 ]]; then
   # Build identity: a hash of the first-party sources, independent of commits.
-  SOURCE_SHA="$(cd "$REPO" && find firmware/himax_arc/birdhouse firmware/himax_arc/boot_first \
-      firmware/preprocess firmware/model firmware/inference/testdata \
+  # The model-init recovery profile (BH_MODEL_INIT=1) is the boot-first
+  # application plus firmware/himax_arc/model_init: one more makefile layer and
+  # one more source directory in the identity, so its identity is its own.
+  ID_DIRS=(firmware/himax_arc/birdhouse firmware/himax_arc/boot_first
+      firmware/preprocess firmware/model firmware/inference/testdata)
+  PROFILE_MK=()
+  if [[ "$MODEL_INIT" == 1 ]]; then
+    ID_DIRS+=(firmware/himax_arc/model_init)
+    PROFILE_MK=(-f "$REPO/firmware/himax_arc/model_init/model_init.mk")
+  fi
+  SOURCE_SHA="$(cd "$REPO" && find "${ID_DIRS[@]}" \
       -type f \( -name '*.c' -o -name '*.cc' -o -name '*.h' -o -name '*.mk' \) -print0 \
     | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
   mkdir -p "$OUT/birdhouse"
@@ -89,7 +101,7 @@ if [[ "$BOOT_FIRST" == 1 ]]; then
   [[ " ${MAKE_ARGS[*]-} " == *" bh_tflm_config "* ]] && GOAL=()
   exec make -C "$SDK" -f makefile \
     -f "$REPO/firmware/himax_arc/birdhouse/build/birdhouse_overlay.mk" \
-    -f "$REPO/firmware/himax_arc/boot_first/boot_first.mk" \
+    -f "$REPO/firmware/himax_arc/boot_first/boot_first.mk" "${PROFILE_MK[@]}" \
     APP_TYPE=edge_impulse_visionai OUT_DIR_ROOT="$OUT" BH_REPO="$REPO" BH_OBJ="$OUT/birdhouse" BH_LINK=0 \
     APPL_OBJS="$OUT/birdhouse/firmware/himax_arc/boot_first/bf_board.o" SCENARIO_APP_OBJS= \
     "${GOAL[@]}" "${MAKE_ARGS[@]}"
