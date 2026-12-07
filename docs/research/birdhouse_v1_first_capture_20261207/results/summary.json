@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-07",
+  "status": "FIRST_CAPTURE_PLAN_READY_FOR_SEPARATE_OWNER_APPROVAL",
+  "meaning": "A plan for owner review, from offline source and host evidence. No capture was authorised or performed. No hardware action occurred.",
+  "capture_authorised": false,
+  "capture_performed": false,
+  "cleared_to_execute": false,
+  "prerequisites": {
+    "P_SEC": "UNVERIFIED: protection restoration and detection review not reported; false positive not established",
+    "P_HOST": "UNRESOLVED: Tera Term 5.7.1 capability read from official manual and source; not checked on the owner PC; RTS not independently observable",
+    "P_AUTH": "NOT_GIVEN",
+    "P_STATE": "UNKNOWN until observed by the plan"
+  },
+  "new_firmware_transfer_needed": false,
+  "candidate": {
+    "build_id": "BHF1-1a2f50dce4f6e80a",
+    "source_sha256": "1a2f50dce4f6e80a14300346f0c3257e84f18477c2306cd2a20c8d4abb0d28da",
+    "uf2_sha256": "e1cf67947e65a2676dfcddaaeffb149c962781884934ef9dacf6073b84988e58",
+    "uf2_bytes": 958464,
+    "model_sha256": "9e04d17723b87f9acbba3030c23e1e50b551493125e9bf7dc0aeb27f0b12db55",
+    "physical_evidence_commit": "3f9631269e9f1625d53a9fe96a93c2a56c08fe0c",
+    "engineering_commit": "8a8c7779212b5372fb028d7b6b37504e45218c6a"
+  },
+  "documents": [
+    "BASELINE_AND_READINESS.md",
+    "WINDOWS_OWNER_CAPTURE_PLAN.md",
+    "RESULT_INTERPRETATION.md"
+  ],
+  "model_effort_evidence": {
+    "requested_model": "claude-sonnet-5-5",
+    "requested_effort": "xhigh",
+    "requested_permission_mode": "auto",
+    "cli_version": "2.1.337",
+    "parent_process_flags_match": true,
+    "effort_environment_variable": "xhigh",
+    "client_session_record": "model claude-sonnet-5-5 and effort xhigh on all 100 assistant records present when checked",
+    "owner_ui_readings_status_model_effort": "unknown",
+    "service_side_execution": "not verifiable from this session",
+    "fallback_observed": false
+  },
+  "checks": {
+    "source_hash_matches_build_id": true,
+    "firmware_and_tools_unchanged_since_engineering_commit_at_review": true,
+    "preserved_uf2_hash_and_size_match": true,
+    "reconstructed_identity_bytes_equal_owner_rx_bytes": 1353
+  },
+  "tests_run": {
+    "native_boot_first": {"passed": 188, "failed": 0},
+    "native_capture": {"passed": 281, "failed": 0},
+    "native_pdm_diag": {"passed": 266, "failed": 0},
+    "native_runtime": {"passed": 466, "failed": 0},
+    "js_historical_owner_lines": {"passed": 11, "failed": 0},
+    "python_boot_first": {"run": 46, "passed": 29, "skipped": 17, "failed": 0},
+    "python_first_capture_plan": {"run": 8, "passed": 8, "skipped": 0, "failed": 0}
+  },
+  "not_rerun": [
+    "ASan/UBSan builds",
+    "ARC binary audit",
+    "operator contract",
+    "packaging checks",
+    "remaining prior native, Python and JavaScript suites"
+  ],
+  "open_risks": [
+    "an interrupt that never deasserts has no recovery",
+    "P1 not closed",
+    "PDM ready time unknown",
+    "stack depth unproven for capture and inference",
+    "audio rate, channel and gain unqualified",
+    "no qualified rollback"
+  ]
+}

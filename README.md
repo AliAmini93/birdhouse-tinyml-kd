@@ -153,6 +153,7 @@ After the microphone hardware arrives:
 
 ## Documentation
 
+- [Grove Vision AI V1 first-capture readiness](docs/research/birdhouse_v1_first_capture_20261207/BASELINE_AND_READINESS.md) (2026-12-07): owner plan for one capture, ready for review but not cleared to execute; no capture authorised or performed. Since the next entry was written, the owner reported a passed [physical identity test](docs/research/birdhouse_v1_boot_first_20261207/PHYSICAL_IDENTITY_MILESTONE_20261207.md) of that image.
 - [Grove Vision AI V1 boot-first candidate](docs/research/birdhouse_v1_boot_first_20261207/NEXT_OWNER_TEST.md) (2026-12-07): one full-model Himax image for owner review, validated offline only; not run on hardware, capture not authorised. See also [offline validation](docs/research/birdhouse_v1_boot_first_20261207/OFFLINE_VALIDATION.md) and the [PDM decision](docs/research/birdhouse_v1_boot_first_20261207/PDM_SAFETY_DECISION.md).
 - [Grove Vision AI V1 physical UART TX milestone](docs/research/birdhouse_v1_uart_recovery_20261205/PHYSICAL_UART_TX_MILESTONE_20261207.md) (2026-12-07): owner-reported Himax-to-Windows reception from the Boot Probe. Supersedes the pending test in the next entry.
 - [Grove Vision AI V1 UART recovery](docs/research/birdhouse_v1_uart_recovery_20261205/NEXT_PHYSICAL_TEST.md) records the verified v2.0.1 DTR gate and the owner-only zero-write test.

@@ -1,5 +1,7 @@
 # Next owner test — boot-first candidate (identity only)
 
+> **Later status (2026-12-07); the historical text below is unchanged.** The owner reported the [identity test as passed](PHYSICAL_IDENTITY_MILESTONE_20261207.md). Do not run either PowerShell line below. The inactive capture section is superseded by the [first-capture plan](../birdhouse_v1_first_capture_20261207/WINDOWS_OWNER_CAPTURE_PLAN.md), which authorises nothing by itself.
+
 2026-12-07. Nothing here has been run on hardware. Only the owner decides and performs it. This document proposes **one** firmware transfer and **one** identity session. It does **not** authorise a capture.
 
 The installed image is expected to be the Boot Probe observed on 2026-12-07. Replacing it gives up the only image known to run and transmit on this board.
