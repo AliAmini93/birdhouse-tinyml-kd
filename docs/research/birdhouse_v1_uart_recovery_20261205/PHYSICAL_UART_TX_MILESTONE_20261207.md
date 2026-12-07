@@ -1,0 +1,12 @@
+# Physical UART TX milestone — 2026-12-07
+**HIMAX_TO_WINDOWS_UART_TX_VERIFIED** (owner-reported physical test; not an independent hardware inspection). Supersedes the pending zero-write decision dated 2026-12-05, without rewriting the historical offline report.
+
+On Dec 7 the owner pasted the complete bounded raw-byte listener output. COM6 opened once at 921600/8N1, no handshake, DTR=true, RTS=false; no application payload write, no firmware write or manual reset in the test. The installed Boot Probe was the expected image from Dec 5 (no new transfer reported). All ten received chunks were 15 bytes, each exactly ASCII `BHBOOT-261205\r\n`. Total 150 bytes. No STOP/CAP or error reported. Times in ms relative to Open: 386, 1899, 3400, 4900, 6384, 7884, 9415, 10899, 12399, 13883. Mean interarrival 1499.667 ms, range 1484–1531 ms. These are host observations, not line timing. No mismatch in received frames; independent sent count and general loss/BER are not established. LED continuity and USB transitions during this session were not reported; do not invent them. Earlier recurring red pairs were independently owner-reported on Dec 5.
+
+The observed exact repeated marker confirms the installed custom probe execution and end-to-end Himax UART1 → BL702 → USB CDC → Windows reception with the corrected DTR session policy. It corroborates the exact v2.0.1 binary's DTR forwarding gate; the old bridge DTR=true behavior was never tested, so the necessity of the bridge update is not established. Earlier listeners with DTR=false had empty decoded text, not measured zero raw bytes. No direct physical waveform or flash readback. The original full Birdhouse entry and host-to-Himax RX remain unverified. No inference or PDM capture on this probe. P4 remains open; P1 permanent quarantine remains.
+
+Decision: stop the completed zero-write test; no conditional UART-only probe transfer, no further BL702 flash. Preserve both private probe artifacts, including the proven one. Next engineering milestone: boot-first full Birdhouse identity accessible before risky peripheral initialization, bounded explicit PDM capture and correct DTR=true host session. Separate owner review for next single Himax transfer and separate capture authorization. Do not equate the TX success to model deployment success.
+
+- [Machine-readable evidence](results/physical_uart_tx_20261207.json)
+- [Historical binary evidence](UART_ROOT_CAUSE_AND_FIX.md)
+- [Historical test plan](NEXT_PHYSICAL_TEST.md)
