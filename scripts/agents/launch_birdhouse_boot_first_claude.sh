@@ -10,15 +10,15 @@ EVIDENCE="7d93a094078f8347b4ab9a43c6a2f99887b43ae6"
 MISSION="docs/agents/CLAUDE_BIRDHOUSE_BOOT_FIRST_20261207.md"
 PYTHON_FIXED="/mnt/HDD/AliWorks/HCI Tagging Database/HCI/bin/python3"
 stop() { printf 'BOOT_FIRST_STOP: %s\n' "$*" >&2; exit 2; }
-[[ $# -eq 1 ]] || stop "Pass the reviewed launcher commit SHA."
+[[ $# -eq 2 && "$2" == "--confirm-no-concurrent-agent" ]] || stop "Pass the reviewed commit SHA and explicit owner confirmation --confirm-no-concurrent-agent."
 PIN="$1"
 SUPERSEDED_CODEX_PIN="ffcde92c915fbf92cd34a0bda5971cc1b0f889bd"
 CLAUDE_MISSION_COMMIT="4b95a1e1e2bd9f80ae5ee728dd76cb2dd5f9f7f5"
+PRIOR_CLAUDE_LAUNCHER="47250560c059f04e92074f22ec2e249bd7a92dac"
 [[ "$PIN" =~ ^[0-9a-f]{40}$ ]] || stop "Invalid commit pin."
 cd "$ROOT"
 [[ -t 0 && -t 1 ]] || stop "Interactive terminal required."
-read -r -p 'Confirm no Codex or other agent is running on this checkout (YES): ' REPLY
-[[ "$REPLY" == YES ]] || stop "Concurrent agents prohibited."
+printf "OWNER_CONFIRMED_NO_CONCURRENT_AGENT=YES\n"
 command -v claude >/dev/null || stop "Claude Code CLI missing."
 [[ -x "$PYTHON_FIXED" ]] || stop "Fixed Python absent."
 case "$(git remote get-url origin)" in
@@ -62,7 +62,7 @@ case "$CURRENT" in
 esac
 HEAD_NOW="$(git rev-parse HEAD)"
 case "$HEAD_NOW" in
-  "$SUPERSEDED_CODEX_PIN"|"$CLAUDE_MISSION_COMMIT"|"$PIN") ;;
+  "$SUPERSEDED_CODEX_PIN"|"$CLAUDE_MISSION_COMMIT"|"$PRIOR_CLAUDE_LAUNCHER"|"$PIN") ;;
   *) stop "Unexpected mission HEAD. Do not overwrite any agent work." ;;
 esac
 git merge --ff-only "origin/$BRANCH"
