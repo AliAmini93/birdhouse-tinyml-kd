@@ -221,6 +221,9 @@ int bh_port_pdm_stop() {
 }
 
 uint32_t bh_port_pdm_late_callbacks() { return g_late_callbacks; }
+void bh_port_pdm_note_suppressed_irq() {
+  if (g_late_callbacks != 0xFFFFFFFFu) ++g_late_callbacks;
+}
 bool bh_port_pdm_faulted() { return g_started == 2; }
 
 int bh_port_pdm_diag_arm() {

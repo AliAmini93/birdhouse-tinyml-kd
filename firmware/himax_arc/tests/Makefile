@@ -148,6 +148,14 @@ $(OBJ)/test_preprocess_reference: $(R)/himax_arc/tests/test_preprocess_reference
 	$(CXX) $(SANFLAGS) -o $@ $^ -lm
 UNIT_TESTS += $(OBJ)/test_preprocess_reference
 
+# Boot-first application: its own transport, dispatcher and PDM guard over fakes.
+BF_OBJS := $(patsubst %,$(R)/himax_arc/boot_first/%.o,bf_transport bf_console bf_pdm_guard)
+$(OBJ)/test_boot_first: $(R)/himax_arc/tests/test_boot_first.o $(R)/himax_arc/tests/bf_fake_pdm.o \
+                        $(R)/himax_arc/tests/fake_aud_lib.o $(BF_OBJS) $(CORE_OBJS) $(PORT_OBJS) \
+                        $(PIPE_OBJS) $(MODEL_OBJS) $(TFLM_LIB)
+	$(CXX) $(SANFLAGS) -o $@ $^ -lm
+UNIT_TESTS += $(OBJ)/test_boot_first
+
 .PHONY: unit run-unit run-all
 unit: $(UNIT_TESTS)
 run-unit: $(UNIT_TESTS)

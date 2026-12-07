@@ -22,22 +22,31 @@ fi
 OUT="$1"; shift
 BOOT_PROBE=0
 UART_PROBE=0
+BOOT_FIRST=0
 MAKE_ARGS=()
 
 for arg in "$@"; do
   case "$arg" in
     BH_BOOT_PROBE=1) BOOT_PROBE=1 ;;
     BH_UART_PROBE=1) UART_PROBE=1 ;;
+    BH_BOOT_FIRST=1) BOOT_FIRST=1 ;;
     bh_tflm_config|BH_LINK=[01]|BH_TFLM_OVERLAY=[01]|BH_STACK_USAGE=[01]) ;;
     -j[1-9]*) [[ "$arg" =~ ^-j[1-9][0-9]*$ ]] || exit 2 ;;
     *) echo "refusing non-allowlisted make argument '$arg'" >&2; exit 2 ;;
   esac
-  if [[ "$arg" != BH_BOOT_PROBE=1 && "$arg" != BH_UART_PROBE=1 ]]; then
+  if [[ "$arg" != BH_BOOT_PROBE=1 && "$arg" != BH_UART_PROBE=1 && "$arg" != BH_BOOT_FIRST=1 ]]; then
     MAKE_ARGS+=("$arg")
   fi
 done
-if (( BOOT_PROBE + UART_PROBE > 1 )); then
-  echo "select one diagnostic mode" >&2; exit 2
+if (( BOOT_PROBE + UART_PROBE + BOOT_FIRST > 1 )); then
+  echo "select one build mode" >&2; exit 2
+fi
+if (( BOOT_FIRST )); then
+  # The application is fixed: no switch may drop the operator overlay or stack data.
+  for arg in "${MAKE_ARGS[@]}"; do
+    [[ "$arg" =~ ^-j[1-9][0-9]*$ || "$arg" == bh_tflm_config ]] || {
+      echo "boot-first build accepts only a job count or bh_tflm_config" >&2; exit 2; }
+  done
 fi
 if (( BOOT_PROBE || UART_PROBE )); then
   for arg in "${MAKE_ARGS[@]}"; do
@@ -62,6 +71,29 @@ case "$OUT" in *" "*) echo "out-dir must not contain spaces: $OUT" >&2; exit 1;;
 case "$REPO" in *" "*) echo "repository path must not contain spaces" >&2; exit 1;; esac
 
 export PATH="$TOOLCHAIN_BIN:$PATH"
+if [[ "$BOOT_FIRST" == 1 ]]; then
+  # Build identity: a hash of the first-party sources, independent of commits.
+  SOURCE_SHA="$(cd "$REPO" && find firmware/himax_arc/birdhouse firmware/himax_arc/boot_first \
+      firmware/preprocess firmware/model firmware/inference/testdata \
+      -type f \( -name '*.c' -o -name '*.cc' -o -name '*.h' -o -name '*.mk' \) -print0 \
+    | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+  mkdir -p "$OUT/birdhouse"
+  printf '#define BF_BUILD_ID "BHF1-%s"\n#define BF_SOURCE_SHA256 "%s"\n' \
+    "${SOURCE_SHA:0:16}" "$SOURCE_SHA" > "$OUT/birdhouse/bf_build_id.h.new"
+  if cmp -s "$OUT/birdhouse/bf_build_id.h.new" "$OUT/birdhouse/bf_build_id.h"; then
+    rm "$OUT/birdhouse/bf_build_id.h.new"
+  else
+    mv "$OUT/birdhouse/bf_build_id.h.new" "$OUT/birdhouse/bf_build_id.h"
+  fi
+  GOAL=(all)
+  [[ " ${MAKE_ARGS[*]-} " == *" bh_tflm_config "* ]] && GOAL=()
+  exec make -C "$SDK" -f makefile \
+    -f "$REPO/firmware/himax_arc/birdhouse/build/birdhouse_overlay.mk" \
+    -f "$REPO/firmware/himax_arc/boot_first/boot_first.mk" \
+    APP_TYPE=edge_impulse_visionai OUT_DIR_ROOT="$OUT" BH_REPO="$REPO" BH_OBJ="$OUT/birdhouse" BH_LINK=0 \
+    APPL_OBJS="$OUT/birdhouse/firmware/himax_arc/boot_first/bf_board.o" SCENARIO_APP_OBJS= \
+    "${GOAL[@]}" "${MAKE_ARGS[@]}"
+fi
 if [[ "$UART_PROBE" == 1 ]]; then
   exec make -C "$SDK" -f makefile -f "$REPO/firmware/himax_arc/uart_probe/uart_probe.mk" \
     APP_TYPE=edge_impulse_visionai OUT_DIR_ROOT="$OUT" BH_REPO="$REPO" \

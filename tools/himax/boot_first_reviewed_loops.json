@@ -1,0 +1,53 @@
+{
+  "scope": "True control-flow cycles reachable by direct calls from the capture-path roots in boot_first_audit.py, reviewed on the linked ARC GNU 10.2.0 image. A changed set fails the audit and needs a new review.",
+  "loops": {
+    "__wrap_io_pdm_rx_open": 1,
+    "bh_port_pdm_stop()": 3,
+    "pdm_rx0_rx_ISR": 1,
+    "hx_lib_audio_start": 1,
+    "dmac_reserve_channel": 1,
+    "bh::Capture::OnBlocks(short const*, unsigned long, unsigned long long)": 1,
+    "memcpy": 1,
+    "memset": 1,
+    "xvprintf": 1,
+    "xputs": 1,
+    "_arc_exit_halt": 1
+  },
+  "bounds": {
+    "__wrap_io_pdm_rx_open": "PDM ready wait: at most 4000000 polls, and 40000000 TIMER_1 ticks",
+    "bh_port_pdm_stop()": "two passes over the fixed DMA shadow array and the observation loop limited to 1000000 polls; code equal to the original build",
+    "pdm_rx0_rx_ISR": "programmed-I/O branch only (DMA channel 255); the table check requires channel 4, whose branch returns without a loop",
+    "hx_lib_audio_start": "one pass per DMA block; the library asserts at most 50 and the port passes 4",
+    "dmac_reserve_channel": "at most 16 channels",
+    "bh::Capture::OnBlocks(short const*, unsigned long, unsigned long long)": "blocks delivered by the library ring times frames per block",
+    "memcpy": "caller-supplied length",
+    "memset": "caller-supplied length",
+    "xvprintf": "end of a constant format string; output is dropped",
+    "xputs": "end of a string; output is dropped",
+    "_arc_exit_halt": "deliberate halt after a failed library assertion (more than 50 blocks, or a read above 0x800 words); neither is reachable with the fixed configuration"
+  },
+  "indirect": {
+    "bf::(anonymous namespace)::RxGuard(unsigned long)": 1,
+    "pdm_rx0_clip_ISR": 1,
+    "pdm_rx0_err_ISR": 1,
+    "pdm_rx0_rx_ISR": 2,
+    "hx_lib_audio_rx_callback": 1,
+    "hx_drv_ckgen_set_div": 1,
+    "io_pdm_rx_ioctl": 1,
+    "hx_drv_pdm_set_pcm_freq": 1,
+    "hx_drv_i2s_set_pcm_freq": 1,
+    "xvprintf": 1,
+    "xputc": 1,
+    "dw_i2s_control": 3,
+    "dw_i2s_rx_channel_enable": 1,
+    "dw_i2s_tx_channel_enable": 1,
+    "dw_i2s_rx_channel_disable": 1,
+    "dw_i2s_tx_channel_disable": 1
+  },
+  "indirect_targets": {
+    "callbacks that are audit roots themselves": "RxGuard to hx_lib_audio_rx_callback; pdm_rx0_rx_ISR to RxGuard; pdm_rx0_err_ISR to ErrorGuard; hx_lib_audio_rx_callback to OnAudio",
+    "unreachable": "pdm_rx0_clip_ISR: its interrupt is never enabled (separate audit check)",
+    "dropped output": "xputc: xfunc_out is never set",
+    "switch tables inside the same function": "all remaining entries"
+  }
+}

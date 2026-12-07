@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-07",
+  "status": "FULL_CANDIDATE_IDENTITY_AND_CAPTURE_OFFLINE_READY_FOR_OWNER_REVIEW",
+  "meaning": "Offline evidence only. No hardware test and no physical pass. Capture is not authorised.",
+  "authorised_next_step": "none; the owner reviews one transfer and one identity session",
+  "candidate": {
+    "private_path": ".local-tools/port-himax/boot-first-20261207-OFFLINE_ONLY/package-s1/out/birdhouse_v1_boot_first_OFFLINE_ONLY_do_not_deploy.uf2",
+    "uf2_bytes": 958464,
+    "uf2_blocks": 1872,
+    "uf2_sha256": "e1cf67947e65a2676dfcddaaeffb149c962781884934ef9dacf6073b84988e58",
+    "uf2_family": "0xef32c892",
+    "image_bytes": 479136,
+    "image_sha256": "d0bd90cddee33cd6564c1eeaa1eba0b6d256b8d6ca750165ee1cdc69e8a03e02",
+    "elf_sha256": "279314a6b394597a14c19d5ee37a101350a7ddc218e1fdba09cbe0be532a0e63",
+    "build_id": "BHF1-1a2f50dce4f6e80a",
+    "source_sha256": "1a2f50dce4f6e80a14300346f0c3257e84f18477c2306cd2a20c8d4abb0d28da",
+    "model_sha256": "9e04d17723b87f9acbba3030c23e1e50b551493125e9bf7dc0aeb27f0b12db55"
+  },
+  "reproducibility": {
+    "clean_builds_identical_elf": true,
+    "independent_packaging_identical_uf2": true,
+    "earlier_build_modes_byte_identical": [
+      "original_full_application",
+      "boot_probe",
+      "uart_probe"
+    ]
+  },
+  "checks": {
+    "binary_audit": {
+      "passed": 46,
+      "failed": 0
+    },
+    "operator_contract": {
+      "passed": 83,
+      "failed": 0
+    },
+    "packaging": {
+      "passed": 43,
+      "failed": 0
+    },
+    "native_checks_normal": {
+      "passed": 2014,
+      "failed": 0
+    },
+    "native_checks_asan_ubsan": {
+      "passed": 2014,
+      "failed": 0
+    },
+    "vendor_config_negative_control": "blocked as expected",
+    "python_tool_tests": {
+      "passed": 84,
+      "failed": 0
+    },
+    "javascript_tests": {
+      "passed": 17,
+      "failed": 0
+    }
+  },
+  "physical": {
+    "himax_to_host_tx_boot_probe": "OWNER_REPORTED_VERIFIED_2026-12-07",
+    "host_to_himax_rx": "NOT_TESTED",
+    "this_candidate": "NOT_TESTED",
+    "pdm_capture": "NOT_TESTED",
+    "device_inference": "NOT_TESTED"
+  },
+  "open_items": [
+    "polled UART transmit, receive and selector check never run on hardware",
+    "P1 not declared closed: in-flight DMA and vendor stop behaviour are unverified",
+    "P4: ready time unknown; error interrupt deassertion unverified; no recovery from an interrupt storm",
+    "shutdown observation may be INCONCLUSIVE through its poll budget",
+    "stack depth unproven",
+    "vendor exception messages are silent",
+    "PowerShell lines not run under Windows",
+    "no qualified rollback"
+  ]
+}

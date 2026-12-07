@@ -153,6 +153,8 @@ After the microphone hardware arrives:
 
 ## Documentation
 
+- [Grove Vision AI V1 boot-first candidate](docs/research/birdhouse_v1_boot_first_20261207/NEXT_OWNER_TEST.md) (2026-12-07): one full-model Himax image for owner review, validated offline only; not run on hardware, capture not authorised. See also [offline validation](docs/research/birdhouse_v1_boot_first_20261207/OFFLINE_VALIDATION.md) and the [PDM decision](docs/research/birdhouse_v1_boot_first_20261207/PDM_SAFETY_DECISION.md).
+- [Grove Vision AI V1 physical UART TX milestone](docs/research/birdhouse_v1_uart_recovery_20261205/PHYSICAL_UART_TX_MILESTONE_20261207.md) (2026-12-07): owner-reported Himax-to-Windows reception from the Boot Probe. Supersedes the pending test in the next entry.
 - [Grove Vision AI V1 UART recovery](docs/research/birdhouse_v1_uart_recovery_20261205/NEXT_PHYSICAL_TEST.md) records the verified v2.0.1 DTR gate and the owner-only zero-write test.
 - [Grove Vision AI V1 post-flash diagnosis](docs/research/birdhouse_v1_postflash_diagnosis_20261205/NEXT_EXPERIMENT_AND_DECISION.md), owner-observed first transfer and next boot experiment
 - [`docs/PROJECT_STATUS_AND_NEXT_STEP.md`](docs/PROJECT_STATUS_AND_NEXT_STEP.md): complete technical status and hardware blocker

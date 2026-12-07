@@ -1,5 +1,11 @@
 # Birdhouse on the Himax HX6537-A (Seeed Grove Vision AI V1)
 
+**2026-12-07 status.** The owner reported exact Boot Probe frames arriving on Windows
+([milestone](../../docs/research/birdhouse_v1_uart_recovery_20261205/PHYSICAL_UART_TX_MILESTONE_20261207.md)).
+A boot-first full application (`boot_first/`) is built and checked offline and awaits
+owner review ([next owner test](../../docs/research/birdhouse_v1_boot_first_20261207/NEXT_OWNER_TEST.md)).
+It has not run on hardware. The text below dated 2026-12-05 is history.
+
 2026-12-05 status. The owner observed the Boot Probe's repeating red pair before and
 after the verified BL702 update. Seeed v2.0.1 gates CDC forwarding on DTR. The next
 owner decision is a single receive-only COM6 open with DTR asserted on that installed
@@ -10,6 +16,7 @@ probe. Original Birdhouse boot and inference remain unverified. [UART recovery a
 | Path | Content |
 |---|---|
 | `birdhouse/` | The module linked into the vendor firmware: capture, PDM adapter, runtime, model wrapper, diagnostics, Himax glue, operator overlay, build overlay |
+| `boot_first/` | Full application without the vendor scenario app: own entry point, bounded console, capture gate and PDM guard around the `birdhouse/` modules. Build with `tools/himax/sdk_make.sh <out-dir> BH_BOOT_FIRST=1 -j8`; audit with `tools/himax/boot_first_audit.py`. [Implementation](../../docs/research/birdhouse_v1_boot_first_20261207/BOOT_FIRST_IMPLEMENTATION.md) |
 | `boot_probe/` | Optional V1.1 ARC diagnostic with a Himax LED pattern and UART1 heartbeat. The [build report](../../docs/research/birdhouse_v1_postflash_diagnosis_20261205/BUILD_VALIDATION.md) records its offline package. |
 | `uart_probe/` | Conditional V1.1 transport diagnostic with bounded UART1 writes, transmit-empty observation, red status codes and a short identity request. [Offline validation](../../docs/research/birdhouse_v1_uart_recovery_20261205/BUILD_VALIDATION.md) |
 | `tests/` | Host tests: emulation of the vendor audio library, capture/adapter/runtime suites, inference test on the vendor TFLite Micro sources |

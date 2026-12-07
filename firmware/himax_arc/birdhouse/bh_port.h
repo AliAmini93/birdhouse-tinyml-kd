@@ -21,6 +21,10 @@ int bh_port_pdm_stop();
 bool bh_port_pdm_faulted();
 bool bh_port_vendor_busy();  // vendor inference or camera streaming owns resources
 uint32_t bh_port_pdm_late_callbacks();  // lifetime count, not per-capture stats
+// Boot-first build only: its receive guard swallows a completion that arrives
+// after stop or after a PDM error, and counts it in the same lifetime counter.
+// Interrupt context.
+void bh_port_pdm_note_suppressed_irq();
 // Single-core IRQ exclusion with compiler memory barriers; restore prior state.
 uint32_t bh_port_irq_save();
 void bh_port_irq_restore(uint32_t state);

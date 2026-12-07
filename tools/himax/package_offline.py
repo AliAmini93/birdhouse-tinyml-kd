@@ -215,6 +215,16 @@ def verify_application_payload(image, app_parts, secs, elf_bytes, *, required_se
     return sum(s["size"] for s in expected.values()) + 4
 
 
+def boot_first_checks(app, build_id, manifest):
+    """Content of a boot-first application: (name, ok) pairs."""
+    present = (b"BIRDHOUSE INFO BEGIN proto=bf1", b"BIRDHOUSE INFO END proto=bf1", b"BIRDHOUSE BOOT build=",
+               b"BIRDHOUSE GATE refused=", build_id.encode(), manifest["sha256"].encode())
+    absent = (b"Edge Impulse firmware for Seeed", b"BHBOOT-261205", b"BH-UART-261205", b"BH-ID-261205")
+    return [("boot-first identity, gate strings, build id and model hash are present",
+             re.fullmatch(r"BHF1-[0-9a-f]{16}", build_id) is not None and all(x in app for x in present)),
+            ("vendor application and probe markers are absent", not any(x in app for x in absent))]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--elf", required=True)
@@ -224,8 +234,12 @@ def main():
     mode.add_argument("--manifest", help="Birdhouse model manifest")
     mode.add_argument("--boot-probe", action="store_true", help="package the model-free Grove V1.1 boot probe")
     mode.add_argument("--uart-probe", action="store_true", help="package the instrumented V1.1 UART diagnostic")
+    ap.add_argument("--boot-first", metavar="BUILD_ID",
+                    help="with --manifest: a boot-first image carrying this identity")
     ap.add_argument("--json-out")
     args = ap.parse_args()
+    if args.boot_first and not args.manifest:
+        ap.error("--boot-first needs --manifest")
 
     attached = board_present()
     if attached:
@@ -356,6 +370,10 @@ def main():
         model_sec = by_name.get(".read_only_data")
         rep.add("content", "model identifier 'TFL3' and manifest size are consistent with the stored data section",
                 model_sec is not None and manifest["size_bytes"] < model_sec["size"] and b"TFL3" in app, "")
+        if args.boot_first:
+            for name, ok in boot_first_checks(app, args.boot_first, manifest):
+                rep.add("content", name, ok)
+            rep.facts["boot_first_build_id"] = args.boot_first
 
     # ---- determinism -----------------------------------------------------------
     if image2 is not None:
@@ -390,9 +408,11 @@ def main():
     stem = "birdhouse_v1_boot_probe" if args.boot_probe else "birdhouse_candidate"
     if args.uart_probe:
         stem = "birdhouse_v1_uart_probe"
+    if args.boot_first:
+        stem = "birdhouse_v1_boot_first"
     img_path = os.path.join(out_dir, f"{stem}_output.img")
     uf2_path = os.path.join(out_dir, f"{stem}_OFFLINE_ONLY_do_not_deploy.uf2")
-    if not diagnostic or rep.ok:
+    if not (diagnostic or args.boot_first) or rep.ok:
         os.makedirs(out_dir, exist_ok=True)
         open(img_path, "wb").write(image)
         open(uf2_path, "wb").write(uf2)
