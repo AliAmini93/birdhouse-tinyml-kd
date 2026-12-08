@@ -1,0 +1,317 @@
+{
+  "status": "CAPTURE_PROTOCOL_OFFLINE_READY_FOR_OWNER_REVIEW",
+  "date": "2026-12-08",
+  "mission": "docs/agents/CLAUDE_BIRDHOUSE_FIRST_REAL_AUDIO_CAPTURE_FABLE52_20261208.md",
+  "meaning": "Offline engineering review only. The running image needs no change for one capture from the post-self-test state, and an inactive owner protocol for that state is written. Conditional on six owner gates, none of which this review can satisfy.",
+  "capture_authorised": false,
+  "capture_performed": false,
+  "device_accessed": false,
+  "firmware_changed": false,
+  "new_firmware_image": false,
+  "cleared_to_execute": false,
+  "host_security_cleared": false,
+  "existing_image_sufficient": true,
+  "firmware_blocker": null,
+  "pins": {
+    "physical_evidence_commit": "fd248aae83f43217e118fcd6140dfe6da6180b62",
+    "firmware_engineering_commit": "11b086e3e344947b08c88eb383f850f4345eae2f",
+    "review_base_commit": "cb6aa49bd1ab989a57427d9ead73834e47318f0f",
+    "sdk_commit": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+    "firmware_and_tools_changed_since_engineering_commit": false
+  },
+  "candidate": {
+    "build_id": "BHF1-2bd9272eea95ad35",
+    "source_sha256": "2bd9272eea95ad35c4feaf5c444d8d873114fc40d869c6cbf59c1df5a361fbaa",
+    "uf2_bytes": 853504,
+    "uf2_sha256": "e3359a3f1e111a2716f662af9173bb6ed41e626be9a61176023cae2870298b42",
+    "image_sha256": "2d970291990b726ba555add88e8310df98d8c931801b64681f6903a5207e10aa",
+    "elf_bytes": 955664,
+    "elf_sha256": "381b396b6ec31d0b9ddbc6933db78ee156d2c9b456d4644b8abe888230e41e2c",
+    "map_sha256": "1198a3e1650e4a9b782a4c1c13bed50541cf256d4ad3c99879152d5bccfdd666",
+    "model_bytes": 59760,
+    "model_sha256": "9e04d17723b87f9acbba3030c23e1e50b551493125e9bf7dc0aeb27f0b12db55",
+    "model_crc32": "7ae54f96",
+    "private_artifacts_published": false,
+    "hashes_equal_before_and_after_this_review": true
+  },
+  "reviewed_state": {
+    "source": "owner report of 2026-12-08; not read again by this review",
+    "state": "DONE",
+    "pending": 0,
+    "seq": 8,
+    "ready": 1,
+    "invokes": 8,
+    "invokes_ok": 8,
+    "stage": "READY",
+    "locked": 0,
+    "selftest": "PASS",
+    "features_valid": 1,
+    "features_are": "synthetic input of self-test step 8, crc32 0605df04",
+    "pcm_valid_samples": 0,
+    "arena_used": 147404,
+    "stack_peak": 1172,
+    "pdm": "NEVER_INITIALIZED",
+    "pdm_open_calls": 0,
+    "armed": 0,
+    "run_attempted": 0,
+    "red_led": "five blips every 2 s"
+  },
+  "contract": {
+    "run_reply_lines": 2,
+    "model_line_in_run_reply": false,
+    "model_bring_up_repeated": false,
+    "capture_seq": 9,
+    "capture_source": "MIC",
+    "after_completed_run": {
+      "state": "DONE",
+      "seq": 9,
+      "invokes": 9,
+      "invokes_ok": 9,
+      "selftest": "PASS (latch from before the capture, not a new test)",
+      "pcm_valid_samples": 80000,
+      "features_valid": 1,
+      "pdm": "QUARANTINED",
+      "pdm_open_calls": 1,
+      "armed": 1,
+      "run_attempted": 1,
+      "arena_used": 147404
+    },
+    "nominal_capture_line": "samples=80000 callbacks=41 blocks=82 settle=2 used=79 late=1 inactive=0 per_cb=2..2 fifo=0",
+    "led_sequence": [
+      "five blips",
+      "three blips after arm",
+      "steady during the run",
+      "four blips after it",
+      "1 s on / 1 s off if an invocation fails"
+    ],
+    "stale_result_hazard": "A refused run leaves state=DONE, four blips and the self-test result (seq=8 source=REFERENCE decision=BIRD). Only seq=9 source=MIC identifies a capture result.",
+    "second_capture_in_this_boot": "refused: run_already_used",
+    "silence_signature": {
+      "feature_crc32": "82645b85",
+      "out_q": -100,
+      "decision": "NON-BIRD"
+    }
+  },
+  "owner_gates": [
+    {
+      "id": 1,
+      "name": "host security review and protection",
+      "satisfied_by_this_review": false,
+      "note": "The earlier antivirus alert is unresolved. No clearance is claimed, no exclusion suggested, the flagged script is not reused."
+    },
+    {
+      "id": 2,
+      "name": "serial client",
+      "satisfied_by_this_review": false,
+      "note": "Requirements for the interactive session are listed. The commands of the 2026-12-08 session are private and were not reviewed; driver behaviour under the 4.2 kB reply is not tested."
+    },
+    {
+      "id": 3,
+      "name": "risks accepted in writing",
+      "satisfied_by_this_review": false,
+      "note": "First PDM/DMA start on this board, no watchdog, one attempt, sampled shutdown evidence only."
+    },
+    {
+      "id": 4,
+      "name": "board identity and state",
+      "satisfied_by_this_review": false,
+      "note": "Owner statement of uninterrupted power, five blips, 15 s of silence, then the identity reply line by line."
+    },
+    {
+      "id": 5,
+      "name": "sound, consent and privacy",
+      "satisfied_by_this_review": false,
+      "note": "Quiet room or non-sensitive bird audio, no speech. The samples stay in board RAM while powered."
+    },
+    {
+      "id": 6,
+      "name": "one capture only",
+      "satisfied_by_this_review": false,
+      "note": "The run command is sent at most once; no outcome leads to a second."
+    }
+  ],
+  "protocol": {
+    "document": "NEXT_OWNER_CAPTURE.md",
+    "active": false,
+    "commands_in_order": [
+      "AT+BIRDINFO?",
+      "AT+BIRDDMA=1",
+      "AT+BIRDRUN=1",
+      "AT+BIRDDMA?",
+      "AT+BIRDINFO?"
+    ],
+    "commands_excluded": [
+      "AT+BIRDSELFTEST",
+      "AT+BIRDSELFTEST=<n>",
+      "AT+BIRDSYNTH=<n>",
+      "AT+BIRDSTOP",
+      "AT+BIRDPCM=",
+      "AT+BIRDFEAT=",
+      "AT+BIRDLAST?",
+      "AT+BIRDPDM?"
+    ],
+    "observation_bounds_s": {
+      "silence_after_open": 15,
+      "identity_reply": 5,
+      "report_after_run": 60
+    },
+    "bounds_authorise_reset_or_retry": false,
+    "expected_seconds_run_to_report": "about 7 to 9; feature extraction time was never measured on hardware",
+    "classes_reported_separately": [
+      "capture class",
+      "DMA class"
+    ]
+  },
+  "offline_checks": {
+    "host_test": {
+      "source": "firmware/himax_arc/tests/test_first_real_capture.cc",
+      "makefile": "firmware/himax_arc/tests/first_real_capture.mk",
+      "cases": 21,
+      "checks_per_run": 233,
+      "runs": [
+        "reference",
+        "reference with ASan and UBSan",
+        "arcmock",
+        "arcmock with ASan and UBSan"
+      ],
+      "checks_failed": 0,
+      "sanitizer_reports": 0,
+      "transcripts_equal_across_runs": true
+    },
+    "regression_context_rerun": {
+      "modelfix_reference": {
+        "suites": 2,
+        "checks": 627,
+        "failed": 0
+      },
+      "earlier_profile_run_all": {
+        "suites": 9,
+        "checks": 2014,
+        "failed": 0
+      }
+    },
+    "reference_check": {
+      "tool": "tools/himax/tests/test_first_real_capture.py with BH_FRC_REFERENCE=1",
+      "librosa": "0.11.0",
+      "tensorflow": "2.15.1",
+      "frozen_reference_input_reproduced_from_frozen_clip": {
+        "mismatches": 0,
+        "of": 9960
+      },
+      "columns": [
+        "stimulus",
+        "feature mismatches against librosa (of 9960)",
+        "largest difference",
+        "out_q, equal to the TensorFlow reference kernels"
+      ],
+      "stimuli": [
+        [
+          "tones",
+          0,
+          0,
+          -128
+        ],
+        [
+          "noise",
+          1,
+          1,
+          -127
+        ],
+        [
+          "chirp",
+          0,
+          0,
+          -128
+        ],
+        [
+          "reference_clip_int16",
+          0,
+          0,
+          116
+        ],
+        [
+          "silence",
+          0,
+          0,
+          -100
+        ],
+        [
+          "constant_100",
+          0,
+          0,
+          -125
+        ]
+      ],
+      "acceptance_rule": "frozen: mean_abs_diff_int8 <= 2 and within_2_pct >= 95 (features); tolerance 0 (output)"
+    },
+    "plan_test": {
+      "file": "tools/himax/tests/test_first_real_capture.py",
+      "tests": 24,
+      "runs": [
+        "overlay-modelfix",
+        "overlay-modelfix-san",
+        "overlay-arcmock-modelfix",
+        "overlay-arcmock-modelfix-san"
+      ],
+      "failed": 0,
+      "skipped": 0,
+      "without_host_build": {
+        "run": 17,
+        "skipped": 7
+      },
+      "negative_controls": {
+        "altered_protocol_texts_rejected": 11,
+        "altered_or_foreign_replies_rejected": 19
+      }
+    },
+    "reused_not_rerun": [
+      "binary audit of the running image: 175 of 175 checks (2026-12-07)",
+      "packaging: 44 of 44 checks (2026-12-07)",
+      "sanitizer and arcmock rows of the earlier host matrix"
+    ],
+    "not_run": [
+      "test_deployment_barriers.py and test_pdm_safety.py (need an ELF that is not among the preserved artifacts)",
+      "the PREPROCESS failure stage (the stand-ins cannot make feature extraction fail)"
+    ],
+    "existing_tool_tests_rerun": {
+      "test_first_capture_plan.py": {
+        "tests": 8,
+        "skipped": 1,
+        "failed": 0
+      },
+      "test_model_init.py": {
+        "tests": 43,
+        "skipped": 32,
+        "failed": 0,
+        "note": "the skipped ones need a firmware build directory"
+      }
+    }
+  },
+  "not_validated": [
+    "the physical microphone, PDM block, DMA controller and board clock",
+    "feature arithmetic on the ARC core (never run; features are not exported, so a live capture cannot be compared)",
+    "feature extraction time on the board",
+    "full DMA quiescence after the stop (unobservable; sampled for 512 ms only)",
+    "a stack bound with the interrupt path",
+    "the Windows host, its protection state, its serial driver and the owner's session"
+  ],
+  "unresolved_before_any_physical_capture": [
+    "host security review of the earlier antivirus alert and confirmation that protection is on (owner)",
+    "confirmation that the interactive serial session meets the listed requirements (owner)",
+    "written acceptance of the listed risks for this one capture (owner)",
+    "confirmation that the board has kept power and still shows five blips (owner)"
+  ],
+  "next_owner_decision": "Review NEXT_OWNER_CAPTURE.md and decide whether to record gates 1 to 6. Recording them is a separate decision from arming, and arming from running.",
+  "session": {
+    "requested": "interactive Claude Code, claude-fable-5-2, effort xhigh, permission mode auto",
+    "local_effective": {
+      "claude_code_version": "2.1.339",
+      "entrypoint": "cli",
+      "attended": true,
+      "model_reported_by_session": "claude-fable-5-2",
+      "effort_environment": "xhigh",
+      "permission_mode": "auto as requested by the launcher; not readable from inside the session"
+    },
+    "actual_backend": "unknown"
+  }
+}
