@@ -1,0 +1,45 @@
+{
+  "changed": [
+    "bf::ConsolePoll()",
+    "bh::ModelInit(unsigned char const*, unsigned int, unsigned char*, unsigned int)",
+    "tflite::(anonymous namespace)::Prepare(TfLiteContext*, TfLiteNode*)",
+    "tflite::MicroAllocator::RequestScratchBufferInArena(unsigned int, int, int*)",
+    "tflite::MicroContextReportOpError(TfLiteContext*, char const*, ...)",
+    "tflite::MicroGraph::InitSubgraphs()",
+    "tflite::MicroGraph::InvokeSubgraph(int)",
+    "tflite::MicroGraph::PrepareSubgraphs(bool)",
+    "tflite::MicroInterpreter::AllocateTensors(bool)",
+    "tflite::MicroInterpreter::PrepareNodeAndRegistrationDataFromFlatbuffer()",
+    "tflite::SingleArenaBufferAllocator::AllocatePersistentBuffer(unsigned int, unsigned int)",
+    "tflite::SingleArenaBufferAllocator::AllocateTemp(unsigned int, unsigned int)",
+    "tflite::SingleArenaBufferAllocator::Create(unsigned char*, unsigned int)",
+    "tflite::SingleArenaBufferAllocator::ResetTempAllocations()",
+    "tflite::SingleArenaBufferAllocator::ResizeBuffer(unsigned char*, unsigned int, unsigned int)"
+  ],
+  "new": [
+    "bf::ConsoleGate()",
+    "bh::ModelDeinit()",
+    "recovery::(anonymous namespace)::Snapshot()",
+    "recovery::(anonymous namespace)::Starts(char const*, char const*)",
+    "recovery::Begin(tflite::Model const*)",
+    "recovery::BeginFixture()",
+    "recovery::Bind(tflite::SingleArenaBufferAllocator*)",
+    "recovery::DepthwiseTemps::~DepthwiseTemps()",
+    "recovery::End(int)",
+    "recovery::EndFixture()",
+    "recovery::Error(char const*, int, int, int)",
+    "recovery::Handle(char const*)",
+    "recovery::InvokeError(int, int)",
+    "recovery::KernelMessage(char const*, void*)",
+    "recovery::Print()",
+    "recovery::Registrations(int const (&) [5])",
+    "recovery::Scratch(unsigned int)",
+    "recovery::Stage(char const*, int)",
+    "tflite::MicroAllocator::GetDefaultTailUsage(bool)",
+    "tflite::MicroMutableOpResolver<5u>::AddBuiltin(tflite::BuiltinOperator, TfLiteRegistration const&, TfLiteStatus (*)(tflite::Operator const*, tflite::ErrorReporter*, tflite::BuiltinDataAllocator*, void**))"
+  ],
+  "removed": [
+    "tflite::MicroMutableOpResolver<5u>::AddBuiltin(tflite::BuiltinOperator, TfLiteRegistration const&, TfLiteStatus (*)(tflite::Operator const*, tflite::ErrorReporter*, tflite::BuiltinDataAllocator*, void**)) [clone .isra.0]"
+  ],
+  "changed_code_sha256": "4ffb1f7eea750bf22714b39ec80e6beeda180c83f4dd484a7b0c20f09e017b3c"
+}

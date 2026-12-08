@@ -23,6 +23,7 @@ OUT="$1"; shift
 BOOT_PROBE=0
 UART_PROBE=0
 BOOT_FIRST=0
+RECOVERY=0
 MAKE_ARGS=()
 
 for arg in "$@"; do
@@ -30,17 +31,19 @@ for arg in "$@"; do
     BH_BOOT_PROBE=1) BOOT_PROBE=1 ;;
     BH_UART_PROBE=1) UART_PROBE=1 ;;
     BH_BOOT_FIRST=1) BOOT_FIRST=1 ;;
+    BH_MODEL_RECOVERY=1) RECOVERY=1 ;;
     bh_tflm_config|BH_LINK=[01]|BH_TFLM_OVERLAY=[01]|BH_STACK_USAGE=[01]) ;;
     -j[1-9]*) [[ "$arg" =~ ^-j[1-9][0-9]*$ ]] || exit 2 ;;
     *) echo "refusing non-allowlisted make argument '$arg'" >&2; exit 2 ;;
   esac
-  if [[ "$arg" != BH_BOOT_PROBE=1 && "$arg" != BH_UART_PROBE=1 && "$arg" != BH_BOOT_FIRST=1 ]]; then
+  if [[ "$arg" != BH_BOOT_PROBE=1 && "$arg" != BH_UART_PROBE=1 && "$arg" != BH_BOOT_FIRST=1 && "$arg" != BH_MODEL_RECOVERY=1 ]]; then
     MAKE_ARGS+=("$arg")
   fi
 done
-if (( BOOT_PROBE + UART_PROBE + BOOT_FIRST > 1 )); then
+if (( BOOT_PROBE + UART_PROBE + BOOT_FIRST + RECOVERY > 1 )); then
   echo "select one build mode" >&2; exit 2
 fi
+if (( RECOVERY )); then BOOT_FIRST=1; fi
 if (( BOOT_FIRST )); then
   # The application is fixed: no switch may drop the operator overlay or stack data.
   for arg in "${MAKE_ARGS[@]}"; do
@@ -72,11 +75,21 @@ case "$REPO" in *" "*) echo "repository path must not contain spaces" >&2; exit 
 
 export PATH="$TOOLCHAIN_BIN:$PATH"
 if [[ "$BOOT_FIRST" == 1 ]]; then
+  EXTRA_MAKEFILE=()
   # Build identity: a hash of the first-party sources, independent of commits.
   SOURCE_SHA="$(cd "$REPO" && find firmware/himax_arc/birdhouse firmware/himax_arc/boot_first \
       firmware/preprocess firmware/model firmware/inference/testdata \
       -type f \( -name '*.c' -o -name '*.cc' -o -name '*.h' -o -name '*.mk' \) -print0 \
     | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+  if (( RECOVERY )); then
+    [[ "$OUT" == "$REPO"/.local-tools/port-himax/model-init-20261207-OFFLINE_ONLY/* ]] || {
+      echo "recovery requires its isolated OFFLINE_ONLY build root" >&2; exit 2; }
+    MICRO="$SDK/app/scenario_app/edge_impulse_visionai/ei-model/edge-impulse-sdk/tensorflow/lite/micro"
+    "${BH_PYTHON:?set BH_PYTHON to the fixed research interpreter supplied by the mission launcher}" \
+      "$REPO/tools/himax/model_recovery_overlay.py" "$MICRO" "$OUT/birdhouse/recovery"
+    SOURCE_SHA="$(cd "$REPO" && { printf '%s\n' "$SOURCE_SHA"; sha256sum firmware/himax_arc/model_recovery/* tools/himax/model_recovery_overlay.py; } | sha256sum | cut -d' ' -f1)"
+    EXTRA_MAKEFILE=(-f "$REPO/firmware/himax_arc/model_recovery/recovery.mk")
+  fi
   mkdir -p "$OUT/birdhouse"
   printf '#define BF_BUILD_ID "BHF1-%s"\n#define BF_SOURCE_SHA256 "%s"\n' \
     "${SOURCE_SHA:0:16}" "$SOURCE_SHA" > "$OUT/birdhouse/bf_build_id.h.new"
@@ -90,6 +103,7 @@ if [[ "$BOOT_FIRST" == 1 ]]; then
   exec make -C "$SDK" -f makefile \
     -f "$REPO/firmware/himax_arc/birdhouse/build/birdhouse_overlay.mk" \
     -f "$REPO/firmware/himax_arc/boot_first/boot_first.mk" \
+    "${EXTRA_MAKEFILE[@]}" \
     APP_TYPE=edge_impulse_visionai OUT_DIR_ROOT="$OUT" BH_REPO="$REPO" BH_OBJ="$OUT/birdhouse" BH_LINK=0 \
     APPL_OBJS="$OUT/birdhouse/firmware/himax_arc/boot_first/bf_board.o" SCENARIO_APP_OBJS= \
     "${GOAL[@]}" "${MAKE_ARGS[@]}"

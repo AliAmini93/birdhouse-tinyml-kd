@@ -1,0 +1,184 @@
+{
+  "status": "MODEL_INIT_FIX_OFFLINE_READY_FOR_OWNER_REVIEW",
+  "incident_date": "2026-12-07",
+  "branch": "research/birdhouse-v1-model-init-recovery-20261207",
+  "baseline": {
+    "physical_evidence_commit": "4c51357c6e9d914dd3e7aef5014d4c6c69d76efd",
+    "previous_readiness": "0acb7bb1661baa13d3313f93e3a417c9f9cc2e42",
+    "full_firmware_engineering": "8a8c7779212b5372fb028d7b6b37504e45218c6a",
+    "mission_start": "d849275637969b5fea181d2bfb593b68c98192be",
+    "sdk": "9dc2370d4dc269dc4bcafcf0354b8f745d08801f",
+    "old_build": "BHF1-1a2f50dce4f6e80a",
+    "uf2_sha256": "e1cf67947e65a2676dfcddaaeffb149c962781884934ef9dacf6073b84988e58",
+    "uf2_bytes": 958464,
+    "elf_sha256": "279314a6b394597a14c19d5ee37a101350a7ddc218e1fdba09cbe0be532a0e63",
+    "historical_run_rc": -6,
+    "attempt_consumed": true,
+    "pdm_init_reached": false,
+    "inference_reached": false,
+    "arena_used_on_failure": null,
+    "inner_error_on_device": null
+  },
+  "finding": {
+    "kernel": "ARC MLI DEPTHWISE_CONV_2D v3 Prepare",
+    "first_native_failure_node": 1,
+    "temp_handles": 4,
+    "outstanding_arena_allocations": 12,
+    "old_cleanup_status": 1,
+    "native_old_unchecked_outcome": "fault in CommitPlan",
+    "native_ownership_fix_only": "original AllocateTensors(true) succeeded",
+    "native_target_prepare_bytes": 153728,
+    "native_reference_bytes": 148800,
+    "reference_graph_activation_peak_bytes": 140000,
+    "estimated_arc32_tail": 11148,
+    "estimated_arc32_total": 151148,
+    "measured_arc32_total": null,
+    "mean_scratch_bytes": 384,
+    "arena_bytes": 262144
+  },
+  "candidate": {
+    "profile": "model-recovery",
+    "build_id": "BHF1-977aa1737ea7371c",
+    "source_signature": "977aa1737ea7371cdc045db8e30e8e15259c5f7b606d32e8180a0c3ae0304aac",
+    "model_bytes": 59760,
+    "model_sha256": "9e04d17723b87f9acbba3030c23e1e50b551493125e9bf7dc0aeb27f0b12db55",
+    "model_crc32": "7ae54f96",
+    "elf": {
+      "sha256": "b387beb7cdeefb39d5ee580c463e48f74d606d7228a4c6e6ce7f5db97509f776",
+      "size_bytes": 1035068
+    },
+    "image": {
+      "bytes": 482496,
+      "sha256": "22f8d2736fe4c1fb71fe0759b3e0f28e502ba7f4e077c8b73e92c66c8406c8f9",
+      "application_bytes": 343232,
+      "application_chunks": 6
+    },
+    "uf2": {
+      "bytes": 965120,
+      "blocks": 1885,
+      "sha256": "6427ad27747870d574d891db31a8246c4d0990876a43fa125eeda2a61a9a39e5",
+      "first_address": "0x10000000",
+      "end_address": "0x10075d00",
+      "family": "0xef32c892",
+      "payload_bytes_per_block": 256,
+      "preferred_private_path": ".local-tools/port-himax/model-init-20261207-OFFLINE_ONLY/package-A/out/birdhouse_v1_boot_first_OFFLINE_ONLY_do_not_deploy.uf2"
+    },
+    "prior_images_preserved": 4,
+    "reproducible_elf_builds": 2,
+    "independent_package_workdirs": 2
+  },
+  "offline_validation": {
+    "existing_native_assertions": {
+      "normal": 2014,
+      "asan_ubsan": 2014
+    },
+    "recovery_assertions": {
+      "normal": 84,
+      "asan_ubsan": 80
+    },
+    "bounded_messages": {
+      "normal": 8,
+      "asan_ubsan": 8
+    },
+    "missing_observation_control_rejected": 1,
+    "compiled_recovery_fault_injections_passed": 5,
+    "vendor_disabled_control_passed": 1,
+    "historical_python_tests_completed": 92,
+    "js_test_files_passed": 2,
+    "operator_checks": [
+      {
+        "checks": 83,
+        "failed": 0
+      },
+      {
+        "checks": 83,
+        "failed": 0
+      }
+    ],
+    "elf_checks": [
+      {
+        "checks": 60,
+        "failed": 0
+      },
+      {
+        "checks": 60,
+        "failed": 0
+      }
+    ],
+    "package_checks": [
+      {
+        "checks": 43,
+        "failed": 0
+      },
+      {
+        "checks": 43,
+        "failed": 0
+      }
+    ],
+    "uf2_info_passed_per_package": 9,
+    "all_reference_fixture_outputs_exact": true
+  },
+  "owner_model_test": {
+    "command": "AT+BIRDSELFTEST",
+    "max_invocations": 8,
+    "allowed_abs_diff_int8": 2,
+    "threshold_int8": 45,
+    "expected_q": [
+      -128,
+      -125,
+      -89,
+      12,
+      100,
+      116,
+      116,
+      116
+    ],
+    "expected_feature_crc32": [
+      "1699e7d0",
+      "a076cc9c",
+      "465e5d91",
+      "40a36a19",
+      "e467f562",
+      "e0553cc1",
+      "7225c21b",
+      "0605df04"
+    ],
+    "expected_success": {
+      "ready": 1,
+      "invokes": 8,
+      "state": "DONE",
+      "seq": 8,
+      "pending": 0,
+      "pdm": "NEVER_INITIALIZED",
+      "pdm_open_calls": 0,
+      "run_attempted": 0,
+      "armed": 0
+    },
+    "hardware_approval": "separate owner acceptance required for transfer and for the one model-only sequence",
+    "performed": false
+  },
+  "session": {
+    "requested_model": "gpt-6.2-astra",
+    "requested_effort": "xhigh",
+    "local_interactive_turn_model": "gpt-6.2-astra",
+    "local_interactive_turn_effort": "xhigh",
+    "cli_version": "0.174.0",
+    "preferred_launcher_flags": [
+      "--approve-for-me",
+      "--no-daemon"
+    ],
+    "fallback_observed": false,
+    "service_backend": null
+  },
+  "limits": {
+    "arc_simulator": "no suitable installed target",
+    "physical_first_inner_failure": "unobserved",
+    "physical_arc_allocation": "untested",
+    "physical_arc_invocation": "untested",
+    "windows_session": "not executed",
+    "whole_flash_readback": "unverified",
+    "stack_peak_on_recovery_board": null,
+    "board_actions": 0,
+    "capture_authorized": false
+  }
+}

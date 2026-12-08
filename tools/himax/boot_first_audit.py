@@ -675,6 +675,7 @@ def main(argv=None):
     ap.add_argument("--build-dir", required=True, help="sdk_make.sh output directory")
     ap.add_argument("--original-elf", required=True, help="preserved original full build")
     ap.add_argument("--probe-elf", required=True, help="ELF of the observed Boot Probe")
+    ap.add_argument("--recovery-baseline", help="opt-in recovery comparison against the installed boot-first ELF")
     ap.add_argument("--ldscript", required=True)
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--toolchain-bin", required=True)
@@ -707,7 +708,15 @@ def main(argv=None):
     check_serial(image, report)
     check_loops(image, reviewed, report)
     check_indirect(image, review["indirect"], report)
-    check_semantics(image, load_image(tool, args.original_elf), report)
+    original = load_image(tool, args.original_elf)
+    if args.recovery_baseline:
+        import model_recovery_audit
+        baseline = load_image(tool, args.recovery_baseline)
+        check_semantics(baseline, original, report)
+        model_recovery_audit.validate(sys.modules[__name__], image, baseline, args.recovery_baseline,
+                                      tool, elf, args.ldscript, report)
+    else:
+        check_semantics(image, original, report)
     check_memory(tool, elf, args.ldscript, manifest, report)
     check_object(tool, args.build_dir, report)
     check_stack(args.build_dir, report)

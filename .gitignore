@@ -121,3 +121,8 @@ __pycache__/
 *.bin
 # Derived vendor entry point: research-only, never published.
 firmware/himax_arc/experiments/edge_impulse_visionai_birdhouse_step48.cc
+!firmware/himax_arc/model_recovery/
+!firmware/himax_arc/model_recovery/*.cc
+!firmware/himax_arc/model_recovery/*.h
+!firmware/himax_arc/model_recovery/*.mk
+!firmware/himax_arc/model_recovery/*.patch
