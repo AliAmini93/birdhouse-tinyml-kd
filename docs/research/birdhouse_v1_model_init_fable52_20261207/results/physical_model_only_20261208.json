@@ -1,0 +1,159 @@
+{
+  "status": "PHYSICAL_MODEL_ONLY_SELFTEST_PASS_OWNER_REPORTED",
+  "date": "2026-12-08",
+  "offline_candidate_commit": "11b086e3e344947b08c88eb383f850f4345eae2f",
+  "scope": "One owner-operated physical board, one boot, one model-only sequence on eight frozen synthetic feature inputs; no independent witness or complete flash readback.",
+  "build_id": "BHF1-2bd9272eea95ad35",
+  "source_sha256": "2bd9272eea95ad35c4feaf5c444d8d873114fc40d869c6cbf59c1df5a361fbaa",
+  "uf2": {
+    "bytes": 853504,
+    "sha256": "e3359a3f1e111a2716f662af9173bb6ed41e626be9a61176023cae2870298b42",
+    "linux_file_verified": true,
+    "windows_file_verified": true,
+    "transfer_owner_accepted": true
+  },
+  "model": {
+    "bytes": 59760,
+    "sha256": "9e04d17723b87f9acbba3030c23e1e50b551493125e9bf7dc0aeb27f0b12db55",
+    "crc32": "7ae54f96",
+    "kernels": "reference",
+    "threshold_q": 45
+  },
+  "observations": {
+    "boot_messages": 5,
+    "identity_before_lines": 14,
+    "identity_after_lines": 14,
+    "selftest_lines": 13,
+    "ready": 1,
+    "locked": 0,
+    "nodes": 15,
+    "inits": 15,
+    "prepares": 15,
+    "temp_open": 0,
+    "reset_refused": 0,
+    "refused": "NONE",
+    "arena": {
+      "size": 262144,
+      "head": 140000,
+      "tail": 7404,
+      "used": 147404,
+      "free": 114740
+    },
+    "stack": {
+      "usable": 8188,
+      "peak_identity": 956,
+      "peak_after_selftest": 1172
+    },
+    "heap_size": 201456,
+    "elapsed_ms": 10408,
+    "fixtures": [
+      {
+        "step": 1,
+        "input_crc32": "1699e7d0",
+        "expected_q": -128,
+        "observed_q": -128,
+        "abs_diff": 0,
+        "invoke_us": 1293750
+      },
+      {
+        "step": 2,
+        "input_crc32": "a076cc9c",
+        "expected_q": -125,
+        "observed_q": -125,
+        "abs_diff": 0,
+        "invoke_us": 1293751
+      },
+      {
+        "step": 3,
+        "input_crc32": "465e5d91",
+        "expected_q": -89,
+        "observed_q": -89,
+        "abs_diff": 0,
+        "invoke_us": 1293750
+      },
+      {
+        "step": 4,
+        "input_crc32": "40a36a19",
+        "expected_q": 12,
+        "observed_q": 12,
+        "abs_diff": 0,
+        "invoke_us": 1293750
+      },
+      {
+        "step": 5,
+        "input_crc32": "e467f562",
+        "expected_q": 100,
+        "observed_q": 100,
+        "abs_diff": 0,
+        "invoke_us": 1293752
+      },
+      {
+        "step": 6,
+        "input_crc32": "e0553cc1",
+        "expected_q": 116,
+        "observed_q": 116,
+        "abs_diff": 0,
+        "invoke_us": 1293751
+      },
+      {
+        "step": 7,
+        "input_crc32": "7225c21b",
+        "expected_q": 116,
+        "observed_q": 116,
+        "abs_diff": 0,
+        "invoke_us": 1293750
+      },
+      {
+        "step": 8,
+        "input_crc32": "0605df04",
+        "expected_q": 116,
+        "observed_q": 116,
+        "abs_diff": 0,
+        "invoke_us": 1293751
+      }
+    ],
+    "exact": 8,
+    "close": 0,
+    "mismatch": 0,
+    "tolerance": 0,
+    "max_abs_diff": 0,
+    "final": {
+      "state": "DONE",
+      "seq": 8,
+      "pending": 0,
+      "invokes": 8,
+      "invokes_ok": 8,
+      "features_valid": 1,
+      "pcm_valid_samples": 0,
+      "pdm": "NEVER_INITIALIZED",
+      "pdm_open_calls": 0,
+      "pdm_faulted": 0,
+      "detached_callbacks": 0,
+      "capture": "GATED",
+      "armed": 0,
+      "run_attempted": 0,
+      "rx_lost": 0
+    },
+    "led_owner_report": {
+      "boot": "one red blip after startup",
+      "identity": "two red blips",
+      "selftest": "five red blips; blue WORK steady on",
+      "after_identity": "blue WORK off",
+      "blue_semantics": "unknown"
+    }
+  },
+  "protocol_notes": [
+    "Owner disconnected/reconnected USB before the candidate transfer; historical failed boot state not preserved.",
+    "Serial port number changed after transfer; initial open failed, then present port identified. Separate interactive PowerShell receive sessions were opened and closed between steps rather than one continuous terminal log. No repeat self-test or capture was reported.",
+    "Host protection was instructed to remain enabled; actual setting not independently verified. Earlier security alert remains unresolved."
+  ],
+  "provenance": "Owner-supplied Linux/Windows file verification and serial text, directly inspected self-test screenshot, owner LED reports; only sanitized derived observations published; raw logs/screenshots not published.",
+  "limitations": [
+    "No PDM, microphone, DMA or live audio tested.",
+    "Timing is firmware-reported model invocation on synthetic features, not end-to-end latency or independently calibrated timing.",
+    "Stack high-water is observed on this path, not a worst-case bound.",
+    "No energy, field accuracy, optimized MLI execution, power-cycle reliability or rollback qualification.",
+    "Successful candidate removes the prior failure for this test; exact inner instruction of original physical failure remains unobserved."
+  ],
+  "capture_authorized": false
+}
